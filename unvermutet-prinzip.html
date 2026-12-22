@@ -1,0 +1,1582 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="de" xml:lang="de" data-look="clean">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Münster unvermutet – Spielprinzip und Stationen</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="app.css" />
+  <style>
+    html, body {
+      height: auto;
+      min-height: 100%;
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+    body {
+      display: block;
+      place-items: initial;
+      font: 16px/1.6 var(--font);
+      color: var(--text);
+      background: var(--bg);
+    }
+    .doc-frame {
+      min-height: 100vh;
+      padding: 1px 18px 48px;
+      background: var(--bg);
+    }
+    .doc-top {
+      position: sticky;
+      top: 12px;
+      left: auto;
+      right: auto;
+      z-index: 10;
+      width: 100%;
+      max-width: 980px;
+      margin: 12px auto 24px;
+    }
+    .doc-brand {
+      display: grid;
+      gap: 2px;
+      flex: 1;
+      min-width: 0;
+    }
+    .doc-brand strong {
+      font-size: 17px;
+      line-height: 1.2;
+    }
+    .doc-brand small {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .doc-main {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+    .doc-main h1 {
+      margin: 0 0 1.25rem;
+      font-size: clamp(2rem, 4vw, 2.7rem);
+      line-height: 1.12;
+      letter-spacing: -.03em;
+    }
+    .doc-main h2 {
+      margin: 2rem 0 .8rem;
+      padding-bottom: .45rem;
+      border-bottom: 1px solid var(--line);
+      font-size: clamp(1.35rem, 3vw, 1.75rem);
+      line-height: 1.25;
+      letter-spacing: -.02em;
+    }
+    .doc-main h3 {
+      margin: 1.5rem 0 .65rem;
+      padding: 12px 16px;
+      border-radius: var(--radius);
+      background: var(--solid);
+      box-shadow: 0 1px 0 var(--line);
+      font-size: 1.15rem;
+      line-height: 1.35;
+    }
+    .doc-main p {
+      margin: 0 0 .9rem;
+      overflow-wrap: anywhere;
+    }
+    .doc-main ul, .doc-main ol {
+      margin: 0 0 1rem;
+      padding-left: 1.5rem;
+    }
+    .doc-main li {
+      padding-left: .2rem;
+      margin: .25rem 0;
+    }
+    .doc-main img {
+      display: block;
+      width: auto;
+      max-width: 100%;
+      max-height: 520px;
+      margin: 1rem auto;
+      object-fit: contain;
+      border-radius: var(--radius);
+      background: var(--solid);
+      box-shadow: var(--shadow);
+    }
+    .doc-main a {
+      overflow-wrap: anywhere;
+      text-underline-offset: 3px;
+    }
+    .doc-main code {
+      padding: .12em .35em;
+      border-radius: 6px;
+      background: var(--solid);
+      font-size: .9em;
+    }
+    .toc-disclosure {
+      margin: 0 0 2rem;
+    }
+    .toc-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 48px;
+      list-style: none;
+    }
+    .toc-toggle::-webkit-details-marker {
+      display: none;
+    }
+    nav#TOC {
+      margin: .75rem 0 0;
+      padding: 16px 20px;
+      max-height: min(45vh, 360px);
+      overflow: auto;
+      overscroll-behavior: contain;
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: 0 1px 0 var(--line);
+    }
+    .doc-main h1[id], .doc-main h2[id], .doc-main h3[id] {
+      scroll-margin-top: 100px;
+    }
+    nav#TOC > ul {
+      margin: 0;
+    }
+    @media (max-width: 600px) {
+      .doc-frame {
+        padding-right: 12px;
+        padding-left: 12px;
+      }
+      .doc-top {
+        top: 8px;
+        margin-top: 8px;
+      }
+      .toc-disclosure {
+        margin: 0;
+      }
+      .toc-toggle {
+        position: fixed;
+        right: 16px;
+        bottom: calc(env(safe-area-inset-bottom) + 16px);
+        z-index: 41;
+        box-shadow: var(--shadow);
+      }
+      .toc-disclosure[open] nav#TOC {
+        position: fixed;
+        left: 12px;
+        right: 12px;
+        bottom: calc(env(safe-area-inset-bottom) + 76px);
+        z-index: 40;
+        width: auto;
+        max-width: 980px;
+        max-height: min(65vh, 480px);
+        margin: 0 auto;
+        background: var(--solid);
+        box-shadow: var(--shadow);
+      }
+    }
+    @media print {
+      .doc-frame {
+        padding: 0;
+        background: #fff;
+      }
+      .doc-top {
+        position: static;
+        box-shadow: none;
+      }
+      .toc-disclosure {
+        display: none;
+      }
+      .doc-main img {
+        max-height: 360px;
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="doc-frame">
+  <header class="top doc-top">
+    <img class="top-logo" src="MS_Rathhaus_Logo.jpg" alt="Logo der Stadt Münster">
+    <div class="doc-brand">
+      <strong>Münster unvermutet</strong>
+      <small>Spielprinzip und Stationen</small>
+    </div>
+  </header>
+  <main class="doc-main">
+<details class="toc-disclosure">
+<summary class="btn toc-toggle"><span class="toc-toggle-icon" aria-hidden="true">☰</span>Inhaltsverzeichnis</summary>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#münster-unvermutet-spielprinzip-und-stationen"
+id="toc-münster-unvermutet-spielprinzip-und-stationen">Münster
+unvermutet: Spielprinzip und Stationen</a>
+<ul>
+<li><a href="#das-spiel-in-kürze" id="toc-das-spiel-in-kürze">Das Spiel
+in Kürze</a></li>
+<li><a href="#so-ist-eine-station-aufgebaut"
+id="toc-so-ist-eine-station-aufgebaut">So ist eine Station aufgebaut</a>
+<ul>
+<li><a href="#eine-neue-station-vorbereiten"
+id="toc-eine-neue-station-vorbereiten">Eine neue Station
+vorbereiten</a></li>
+</ul></li>
+<li><a href="#anhang-alle-vorhandenen-stationen"
+id="toc-anhang-alle-vorhandenen-stationen">Anhang: alle vorhandenen
+Stationen</a>
+<ul>
+<li><a href="#station-1-der-denker-mit-dem-strich-durch-die-rechnung"
+id="toc-station-1-der-denker-mit-dem-strich-durch-die-rechnung">Station
+1: Der Denker mit dem Strich durch die Rechnung</a></li>
+<li><a href="#station-2-ritzen-im-stein-aber-wofür"
+id="toc-station-2-ritzen-im-stein-aber-wofür">Station 2: Ritzen im Stein
+– aber wofür?</a></li>
+<li><a href="#station-3-ein-vogel-mit-stein-in-der-kralle"
+id="toc-station-3-ein-vogel-mit-stein-in-der-kralle">Station 3: Ein
+Vogel mit Stein in der Kralle</a></li>
+<li><a href="#station-4-ein-lateinischer-spruch-über-der-tür"
+id="toc-station-4-ein-lateinischer-spruch-über-der-tür">Station 4: Ein
+lateinischer Spruch über der Tür</a></li>
+<li><a href="#station-5-ein-stein-voller-geschichte"
+id="toc-station-5-ein-stein-voller-geschichte">Station 5: Ein Stein
+voller Geschichte</a></li>
+<li><a href="#station-6-ein-stein-mit-düsterer-sage"
+id="toc-station-6-ein-stein-mit-düsterer-sage">Station 6: Ein Stein mit
+düsterer Sage</a></li>
+<li><a href="#station-7-ein-saal-mit-einem-berühmten-namen"
+id="toc-station-7-ein-saal-mit-einem-berühmten-namen">Station 7: Ein
+Saal mit einem berühmten Namen</a></li>
+<li><a href="#station-8-ein-zeichen-für-fernere-ziele"
+id="toc-station-8-ein-zeichen-für-fernere-ziele">Station 8: Ein Zeichen
+für fernere Ziele</a></li>
+<li><a href="#station-9-eine-bedeutungsvolle-hand"
+id="toc-station-9-eine-bedeutungsvolle-hand">Station 9: Eine
+bedeutungsvolle Hand</a></li>
+<li><a href="#station-10-ein-echter-heiliger"
+id="toc-station-10-ein-echter-heiliger">Station 10: Ein echter
+Heiliger</a></li>
+<li><a href="#station-11-ein-reiter-nicht-nur-für-münster-wichtig"
+id="toc-station-11-ein-reiter-nicht-nur-für-münster-wichtig">Station 11:
+Ein Reiter, nicht nur für Münster wichtig</a></li>
+<li><a href="#station-12-ein-kleines-männchen-lässt-münster-schmunzeln"
+id="toc-station-12-ein-kleines-männchen-lässt-münster-schmunzeln">Station
+12: Ein kleines Männchen lässt Münster schmunzeln</a></li>
+<li><a href="#station-13-münster-im-streik"
+id="toc-station-13-münster-im-streik">Station 13: Münster im
+Streik</a></li>
+<li><a href="#station-14-wo-der-panther-seinen-ersten-auftritt-hatte"
+id="toc-station-14-wo-der-panther-seinen-ersten-auftritt-hatte">Station
+14: Wo der Panther seinen ersten Auftritt hatte</a></li>
+<li><a
+href="#station-15-wem-zu-ehren-gab-es-hinter-der-st.-johannes-kapelle-besondere-räume"
+id="toc-station-15-wem-zu-ehren-gab-es-hinter-der-st.-johannes-kapelle-besondere-räume">Station
+15: Wem zu Ehren gab es hinter der St.-Johannes-Kapelle besondere
+Räume?</a></li>
+</ul></li>
+<li><a href="#anhang-kategorien" id="toc-anhang-kategorien">Anhang:
+Kategorien</a>
+<ul>
+<li><a href="#details" id="toc-details">Details</a></li>
+<li><a href="#geschichte" id="toc-geschichte">Geschichte</a></li>
+<li><a href="#glaube" id="toc-glaube">Glaube</a></li>
+<li><a href="#kultur" id="toc-kultur">Kultur</a></li>
+<li><a href="#kunst" id="toc-kunst">Kunst</a></li>
+<li><a href="#sagen" id="toc-sagen">Sagen</a></li>
+</ul></li>
+</ul></li>
+</ul>
+</nav>
+</details>
+<h1 id="münster-unvermutet-spielprinzip-und-stationen">Münster
+unvermutet: Spielprinzip und Stationen</h1>
+<p>Dieses Dokument richtet sich an Menschen, die das Spiel noch nicht
+kennen und eine neue Station vorschlagen oder anlegen möchten. Der
+Anhang enthält Lösungen und ist deshalb nicht als spoilerfreie Übersicht
+gedacht.</p>
+<h2 id="das-spiel-in-kürze">Das Spiel in Kürze</h2>
+<p>„Münster unvermutet“ ist eine digitale Foto-Schnitzeljagd durch
+Münster. Auf einer Karte und in einer Liste wählen Spielende eine
+Station aus. Das Aufgabenfoto zeigt ein Detail im Stadtbild, das vor Ort
+entdeckt werden soll. Eine Rätselüberschrift und gegebenenfalls ein
+kurzer Anreißer machen neugierig, ohne die Lösung zu verraten.</p>
+<p>Am gesuchten Ort beantworten die Spielenden eine Frage mit mehreren
+Antwortmöglichkeiten. Ein Hinweis kann beim Rätseln helfen. Nach der
+richtigen Antwort – oder dem Anzeigen der Lösung – erscheinen der
+Lösungstitel, Hintergrundinformationen, gegebenenfalls ein Lösungsfoto
+und weiterführende Links. Stationen können in beliebiger Reihenfolge
+gespielt werden; der Fortschritt wird im Browser gespeichert.</p>
+<p>Ob Funktionen wie Hinweise und die direkte Auflösung verfügbar sind,
+hängt von den Einstellungen ab. Ist die Standortprüfung aktiviert,
+werden Hinweis, Antworten und Lösung erst nach erfolgreicher
+Standortprüfung freigegeben. Im Stand der heruntergeladenen Datenbank
+ist diese Prüfung aktiviert; Radius und maximal akzeptierte
+GPS-Ungenauigkeit sind dort jeweils auf 80 Meter eingestellt.
+Einstellungen können später geändert werden.</p>
+<h2 id="so-ist-eine-station-aufgebaut">So ist eine Station
+aufgebaut</h2>
+<ol type="1">
+<li><strong>Idee und Ort:</strong> Ein interessantes, zugängliches
+Detail, eine Geschichte oder Besonderheit in Münster. Breitengrad und
+Längengrad legen den Kartenpunkt und den Prüfbereich fest.</li>
+<li><strong>Titel und Anreißer:</strong> Eine neugierig machende
+Rätselüberschrift und optional ein kurzer Einführungstext. Im aktuellen
+Stationsmodell ist kein separates Fragefeld gespeichert: Die Frage muss
+deshalb aus Titel und gegebenenfalls Anreißer hervorgehen.</li>
+<li><strong>Aufgabenfoto:</strong> Ein Bild des gesuchten Details. Es
+soll beim Finden helfen, aber nicht gleich die Lösung vorwegnehmen.</li>
+<li><strong>Hinweis:</strong> Ein zusätzlicher Tipp zum Ort oder zur
+Lösung, der nicht zu viel verrät.</li>
+<li><strong>Antworten:</strong> Zwei bis vier Antwortmöglichkeiten,
+davon genau eine als richtig markiert. Die Texte sollten zur Frage
+passen und auch falsche Antworten plausibel sein.</li>
+<li><strong>Auflösung:</strong> Ein Lösungstitel und ein erläuternder
+Infotext; optional ein Lösungsfoto mit Bildunterschrift und Links zu
+weiterführenden Quellen.</li>
+<li><strong>Einordnung:</strong> Eine Kategorie und der Status
+„veröffentlicht“ oder „archiviert“. Nummer, eindeutige ID und
+Zeitstempel dienen der Verwaltung.</li>
+</ol>
+<h3 id="eine-neue-station-vorbereiten">Eine neue Station
+vorbereiten</h3>
+<ul>
+<li>Einen geeigneten Ort auswählen, die Geschichte und die richtige
+Antwort anhand verlässlicher Quellen prüfen und die genauen Koordinaten
+ermitteln.</li>
+<li>Titel beziehungsweise Frage, optionalen Anreißer, Hinweis, zwei bis
+vier Antworttexte und den Lösungstext formulieren. Die richtige Antwort
+eindeutig kennzeichnen.</li>
+<li>Ein Aufgabenfoto und nach Möglichkeit ein Lösungsfoto bereitstellen;
+Bildrechte und geeignete Qualität klären. Der Admin-Bereich akzeptiert
+JPEG und PNG; dort werden die geltenden Größenlimits angezeigt.</li>
+<li>Kategorie und gegebenenfalls Bildunterschrift und Quellenlinks
+ergänzen. Ein Aufgabenfoto, Hinweis, Lösungstitel und Infotext sind beim
+Anlegen erforderlich.</li>
+<li>Einen Vorschlag über <strong>Station vorschlagen</strong> im Spiel
+einreichen oder die vollständige Station im Admin-Bereich anlegen. Ein
+Vorschlag wird vor der Veröffentlichung redaktionell ergänzt und
+geprüft.</li>
+</ul>
+<h2 id="anhang-alle-vorhandenen-stationen">Anhang: alle vorhandenen
+Stationen</h2>
+<p><strong>Lesehilfe:</strong> Der Antwortindex beginnt bei 0. Die
+Kennzeichnung „richtig“ ergibt sich aus dem gespeicherten
+<code>correct_option_index</code>. IDs und Zeitstempel sind technische
+Verwaltungsdaten. „Nicht gesetzt (NULL)“ und „leer“ unterscheiden
+fehlende Werte von leeren Zeichenketten.</p>
+<p>Bilder werden aus den im Datenbankstand gespeicherten relativen
+Pfaden eingebunden, sofern die Dateien im Arbeitsverzeichnis vorhanden
+sind. Beim Weitergeben der Markdown-Datei muss der Ordner
+<code>uploads</code> mitgegeben werden. Die beiden Bilddateien zu
+Station 15 fehlen lokal; ihre Pfade bleiben unten dokumentiert.</p>
+<h3 id="station-1-der-denker-mit-dem-strich-durch-die-rechnung">Station
+1: Der Denker mit dem Strich durch die Rechnung</h3>
+<ul>
+<li><strong>Nummer</strong> (<code>number</code>): 1</li>
+<li><strong>Titel / Rätselüberschrift</strong> (<code>title</code>): Der
+Denker mit dem Strich durch die Rechnung</li>
+<li><strong>Anreißer</strong> (<code>teaser_text</code>): Ein
+rätselhafter Strich und Münsters dunkle Vergangenheit – was steckt
+dahinter?</li>
+<li><strong>Hinweis</strong> (<code>hint</code>): Ein Täuferkönig –
+heute sitzt er abseits unter Seligen und Heiligen.</li>
+<li><strong>Breitengrad</strong> (<code>lat</code>): 51.963083</li>
+<li><strong>Längengrad</strong> (<code>lon</code>): 7.626028</li>
+<li><strong>Lösungstitel</strong> (<code>solution_title</code>): Jan van
+Leiden an der Kreuzigungsgruppe am St.-Paulus-Dom (Horsteberg)</li>
+<li><strong>Bildunterschrift</strong> (<code>solution_caption</code>):
+<em>nicht gesetzt (NULL)</em></li>
+<li><strong>Information zur Lösung</strong> (<code>info</code>):
+Geschaffen hat die bronzene Kreuzigungsgruppe an der Dom-Nordseite
+(Horsteberg) der Düsseldorfer Bildhauer Bert Gerresheim – eingesegnet
+wurde sie am vierten Advent 2004. Ungewöhnlich: Unter dem Kreuz stehen
+nicht nur Maria und Johannes, sondern auch Gestalten der alten und der
+neueren Stadtgeschichte – etwa die selige Anna Katharina Emmerick,
+Schwester Maria Euthymia, Symbole für die heilige Edith Stein, die in
+Münster lehrte, und Kardinal von Galen. Etwas abseits, auf einem tiefer
+gelegenen Plateau, thront der Wiedertäuferkönig Jan van Leiden: Eine
+feine Linie durchschneidet sein Porträt und läuft als „abrechnender
+Schlussstrich“ über die Pläne auf seinen Knien weiter. Zu seinen Füßen
+liegen zerbrochene Zeichen – zerschlagene Herrschaftsinsignien und ein
+Figurentorso als Relikt der Bilderstürmer – und erinnern an dunkle
+Kapitel der Geschichte. Die Bronze ersetzte eine verwitterte
+Sandsteingruppe aus dem 18. Jahrhundert.</li>
+<li><strong>Kategorie-ID</strong> (<code>category</code>): history</li>
+<li><strong>Status</strong> (<code>status</code>): published</li>
+<li><strong>Stations-ID</strong> (<code>id</code>):
+der-denker-mit-dem-strich-durch-die-rechnung-1</li>
+<li><strong>Erstellt</strong> (<code>created_at</code>):
+2026-10-15T18:02:37+02:00</li>
+<li><strong>Zuletzt geändert</strong> (<code>updated_at</code>):
+2026-10-31T15:36:01+01:00</li>
+<li><strong>Index der richtigen Antwort</strong>
+(<code>correct_option_index</code>): 0</li>
+<li><strong>Kategoriename</strong>: Geschichte</li>
+</ul>
+<p><strong>Antwortmöglichkeiten</strong> (<code>options</code>):</p>
+<ul>
+<li>Index 0 (Antwort-ID <code>43</code>) <strong>– richtig</strong>: Ein
+Anführer der Täuferbewegung, der im 16. Jahrhundert die Stadt Münster
+prägte.</li>
+<li>Index 1 (Antwort-ID <code>44</code>): Johann von Hoya, ein
+Fürstbischof von Münster, der im 16. Jahrhundert die Geschicke des
+Hochstifts lenkte.</li>
+<li>Index 2 (Antwort-ID <code>45</code>): Johann von der Recke, ein
+bedeutender Domherr, der sich für kirchliche Belange in Münster
+einsetzte.</li>
+</ul>
+<p><strong>Weiterführende Links</strong> (<code>links</code>):</p>
+<ul>
+<li>Link-ID <code>9</code>: Paulusdom: Kreuzigungsgruppe am Dom<br />
+URL: <a
+href="https://www.paulusdom.de/gotteshaus/kunstwerke/kunstwerke-des-st-paulus-domes/kreuzigungsgruppe-am-dom"
+class="uri">https://www.paulusdom.de/gotteshaus/kunstwerke/kunstwerke-des-st-paulus-domes/kreuzigungsgruppe-am-dom</a></li>
+<li>Link-ID <code>10</code>: Stadt Münster: Kreuzmonument
+Horsteberg<br />
+URL: <a
+href="https://www.stadt-muenster.de/kriegerdenkmale/erinnern-nach-2000/kreuzmonument-horsteberg"
+class="uri">https://www.stadt-muenster.de/kriegerdenkmale/erinnern-nach-2000/kreuzmonument-horsteberg</a></li>
+<li>Link-ID <code>11</code>: Wikipedia: Bert Gerresheim<br />
+URL: <a href="https://de.wikipedia.org/wiki/Bert_Gerresheim"
+class="uri">https://de.wikipedia.org/wiki/Bert_Gerresheim</a></li>
+</ul>
+<p><strong>Aufgabenfoto</strong> (<code>task_image</code>):
+https://muenster-unvermutet.de/uploads/2328ae78baffb15fb69fa5d8028190ff.jpg</p>
+<figure>
+<img
+src="https://muenster-unvermutet.de/uploads/2328ae78baffb15fb69fa5d8028190ff.jpg"
+alt="Aufgabenfoto Station 1" />
+<figcaption aria-hidden="true">Aufgabenfoto Station 1</figcaption>
+</figure>
+<p><strong>Lösungsfoto</strong> (<code>solution_image</code>):
+https://muenster-unvermutet.de/uploads/6146e5240d2fc742a120b1fbb3999925.jpg</p>
+<figure>
+<img
+src="https://muenster-unvermutet.de/uploads/6146e5240d2fc742a120b1fbb3999925.jpg"
+alt="Lösungsfoto Station 1" />
+<figcaption aria-hidden="true">Lösungsfoto Station 1</figcaption>
+</figure>
+<h3 id="station-2-ritzen-im-stein-aber-wofür">Station 2: Ritzen im Stein
+– aber wofür?</h3>
+<ul>
+<li><strong>Nummer</strong> (<code>number</code>): 2</li>
+<li><strong>Titel / Rätselüberschrift</strong> (<code>title</code>):
+Ritzen im Stein – aber wofür?</li>
+<li><strong>Anreißer</strong> (<code>teaser_text</code>): Diese
+rätselhaften Spuren am Pfeiler verbergen ein Geheimnis, an dem Münsters
+Geschichte ihre Kanten zeigt.</li>
+<li><strong>Hinweis</strong> (<code>hint</code>): Der heimische
+Baumberger Sandstein ist rau und schleift gut.</li>
+<li><strong>Breitengrad</strong> (<code>lat</code>):
+51.963594826847</li>
+<li><strong>Längengrad</strong> (<code>lon</code>): 7.6278583711637</li>
+<li><strong>Lösungstitel</strong> (<code>solution_title</code>):
+Schleifkerben am Sandstein-Portal</li>
+<li><strong>Bildunterschrift</strong> (<code>solution_caption</code>):
+Lösungsfoto: die Säulen mit Schleifkerben am Portal</li>
+<li><strong>Information zur Lösung</strong> (<code>info</code>): Was
+hier wie zufällige Schrammen aussieht, sind sogenannte Schleifkerben:
+Der heimische Baumberger Sandstein ist so rau, dass er sich hervorragend
+zum Schärfen eignet. Über Jahrhunderte hinweg griffen deshalb Händler,
+Wachen und Marktbesucher zu Messern, Sicheln oder Schwertern und zogen
+die Klingen an den Steinpfeilern entlang. Jede einzelne Rille ist so das
+stumme Zeugnis unzähliger Handgriffe aus dem Alltag rund um den Dom.
+Übrigens: Der Kalksandstein aus den Baumbergen bei Havixbeck prägt weite
+Teile der Münsteraner Baukunst – auch der St.-Paulus-Dom selbst ist
+daraus errichtet.</li>
+<li><strong>Kategorie-ID</strong> (<code>category</code>): detail</li>
+<li><strong>Status</strong> (<code>status</code>): published</li>
+<li><strong>Stations-ID</strong> (<code>id</code>):
+ritzen-im-stein-aber-wofuer-2</li>
+<li><strong>Erstellt</strong> (<code>created_at</code>):
+2026-10-15T18:02:37+02:00</li>
+<li><strong>Zuletzt geändert</strong> (<code>updated_at</code>):
+2026-10-15T18:02:37+02:00</li>
+<li><strong>Index der richtigen Antwort</strong>
+(<code>correct_option_index</code>): 1</li>
+<li><strong>Kategoriename</strong>: Details</li>
+</ul>
+<p><strong>Antwortmöglichkeiten</strong> (<code>options</code>):</p>
+<ul>
+<li>Index 0 (Antwort-ID <code>4</code>): Als Maßmarkierungen für den
+mittelalterlichen Handel.</li>
+<li>Index 1 (Antwort-ID <code>5</code>) <strong>– richtig</strong>: Zum
+Schärfen von Messern durch Marktständler.</li>
+<li>Index 2 (Antwort-ID <code>6</code>): Zum Befestigen von Marktständen
+an der Mauer.</li>
+</ul>
+<p><strong>Weiterführende Links</strong> (<code>links</code>):</p>
+<ul>
+<li>Link-ID <code>4</code>: Wikipedia: Baumberger Kalksandstein<br />
+URL: <a href="https://de.wikipedia.org/wiki/Baumberger_Kalksandstein"
+class="uri">https://de.wikipedia.org/wiki/Baumberger_Kalksandstein</a></li>
+<li>Link-ID <code>5</code>: Baumberger Sandsteinmuseum (Havixbeck)<br />
+URL: <a href="https://de.wikipedia.org/wiki/Baumberger_Sandsteinmuseum"
+class="uri">https://de.wikipedia.org/wiki/Baumberger_Sandsteinmuseum</a></li>
+</ul>
+<p><strong>Aufgabenfoto</strong> (<code>task_image</code>):
+https://muenster-unvermutet.de/uploads/5437f07eb4b7cd9dbf5ca25f92c85d12.jpg</p>
+<figure>
+<img
+src="https://muenster-unvermutet.de/uploads/5437f07eb4b7cd9dbf5ca25f92c85d12.jpg"
+alt="Aufgabenfoto Station 2" />
+<figcaption aria-hidden="true">Aufgabenfoto Station 2</figcaption>
+</figure>
+<p><strong>Lösungsfoto</strong> (<code>solution_image</code>):
+https://muenster-unvermutet.de/uploads/a112a5b3613bbf7c3571b75194ecc2a7.jpg</p>
+<figure>
+<img
+src="https://muenster-unvermutet.de/uploads/a112a5b3613bbf7c3571b75194ecc2a7.jpg"
+alt="Lösungsfoto Station 2" />
+<figcaption aria-hidden="true">Lösungsfoto Station 2</figcaption>
+</figure>
+<h3 id="station-3-ein-vogel-mit-stein-in-der-kralle">Station 3: Ein
+Vogel mit Stein in der Kralle</h3>
+<ul>
+<li><strong>Nummer</strong> (<code>number</code>): 3</li>
+<li><strong>Titel / Rätselüberschrift</strong> (<code>title</code>): Ein
+Vogel mit Stein in der Kralle</li>
+<li><strong>Anreißer</strong> (<code>teaser_text</code>): Hoch oben am
+Dom wacht ein steinerner Vogel – doch warum hält er einen Stein in
+seinen Krallen?</li>
+<li><strong>Hinweis</strong> (<code>hint</code>): Die Bedeutung geht auf
+eine Vorstellung in der Antike zurück.</li>
+<li><strong>Breitengrad</strong> (<code>lat</code>): 51.962713</li>
+<li><strong>Längengrad</strong> (<code>lon</code>): 7.625397</li>
+<li><strong>Lösungstitel</strong> (<code>solution_title</code>): Der
+Kranich am Dom</li>
+<li><strong>Bildunterschrift</strong> (<code>solution_caption</code>):
+Lösungsfoto: „Lösung 3.jpg“ – der Dom von Westen</li>
+<li><strong>Information zur Lösung</strong> (<code>info</code>): Hoch
+oben in der Ostwand des Dom-Querhauses stecken zwei runde Tierreliefs:
+ein sitzender Hund mit offenem Maul und ein Kranich, der das rechte Bein
+anhebt und in den Krallen einen ovalen Stein trägt. Um 1900 nahm man die
+Originale mit ihren Grundplatten aus der Wand und setzte Kopien an ihre
+Stelle, um sie vor weiterer Verwitterung zu bewahren – die echten
+Reliefs liegen heute in der Domkammer. Der Kranich mit seinem Stein
+greift eine Vorstellung aus der Antike auf: Auf dem Zug soll immer einer
+der Vögel Wache halten und dabei einen Stein in der Kralle tragen. Droht
+er einzunicken, fällt der Stein klirrend herab und weckt ihn – so bleibt
+der Wächter wach und aufmerksam. Deshalb gilt der Kranich bis heute als
+Sinnbild für Wachsamkeit und Klugheit.</li>
+<li><strong>Kategorie-ID</strong> (<code>category</code>): art</li>
+<li><strong>Status</strong> (<code>status</code>): published</li>
+<li><strong>Stations-ID</strong> (<code>id</code>):
+ein-vogel-mit-stein-in-der-kralle-3</li>
+<li><strong>Erstellt</strong> (<code>created_at</code>):
+2026-10-15T18:02:37+02:00</li>
+<li><strong>Zuletzt geändert</strong> (<code>updated_at</code>):
+2026-10-15T18:02:37+02:00</li>
+<li><strong>Index der richtigen Antwort</strong>
+(<code>correct_option_index</code>): 2</li>
+<li><strong>Kategoriename</strong>: Kunst</li>
+</ul>
+<p><strong>Antwortmöglichkeiten</strong> (<code>options</code>):</p>
+<ul>
+<li>Index 0 (Antwort-ID <code>7</code>): Ein Greifvogel als Sinnbild für
+Macht und Stärke.</li>
+<li>Index 1 (Antwort-ID <code>8</code>): Ein Pelikan als christliches
+Symbol für Aufopferung und Nächstenliebe.</li>
+<li>Index 2 (Antwort-ID <code>9</code>) <strong>– richtig</strong>: Ein
+Kranich als Sinnbild für Wachsamkeit und Klugheit.</li>
+</ul>
+<p><strong>Weiterführende Links</strong> (<code>links</code>):</p>
+<ul>
+<li>Link-ID <code>6</code>: Museen in Münster: Domkammer<br />
+URL: <a
+href="https://www.museen-in-muenster.de/details/de_de-domkammer-des-st.-paulus-domes-muenster"
+class="uri">https://www.museen-in-muenster.de/details/de_de-domkammer-des-st.-paulus-domes-muenster</a></li>
+</ul>
+<p><strong>Aufgabenfoto</strong> (<code>task_image</code>):
+https://muenster-unvermutet.de/uploads/f2d38f916a8ab5cad7bee17d124633da.jpg</p>
+<figure>
+<img
+src="https://muenster-unvermutet.de/uploads/f2d38f916a8ab5cad7bee17d124633da.jpg"
+alt="Aufgabenfoto Station 3" />
+<figcaption aria-hidden="true">Aufgabenfoto Station 3</figcaption>
+</figure>
+<p><strong>Lösungsfoto</strong> (<code>solution_image</code>):
+https://muenster-unvermutet.de/uploads/b4091b3ee3b7c39df46fb75f6032c5bf.jpg</p>
+<figure>
+<img
+src="https://muenster-unvermutet.de/uploads/b4091b3ee3b7c39df46fb75f6032c5bf.jpg"
+alt="Lösungsfoto Station 3" />
+<figcaption aria-hidden="true">Lösungsfoto Station 3</figcaption>
+</figure>
+<h3 id="station-4-ein-lateinischer-spruch-über-der-tür">Station 4: Ein
+lateinischer Spruch über der Tür</h3>
+<ul>
+<li><strong>Nummer</strong> (<code>number</code>): 4</li>
+<li><strong>Titel / Rätselüberschrift</strong> (<code>title</code>): Ein
+lateinischer Spruch über der Tür</li>
+<li><strong>Anreißer</strong> (<code>teaser_text</code>): Ein Haus, ein
+rätselhafter Spruch und wechselnde Bewohner – welche Schicksale
+verbergen sich hinter dieser Fassade?</li>
+<li><strong>Hinweis</strong> (<code>hint</code>): In diesem Haus forscht
+man heute über die Nachbarn im Westen.</li>
+<li><strong>Breitengrad</strong> (<code>lat</code>):
+51.963063745616</li>
+<li><strong>Längengrad</strong> (<code>lon</code>): 7.6297828306902</li>
+<li><strong>Lösungstitel</strong> (<code>solution_title</code>): Haus
+der Niederlande (Krameramtshaus)</li>
+<li><strong>Bildunterschrift</strong> (<code>solution_caption</code>):
+Lösungsfoto: „Lösung 4.jpg“ – das Krameramtshaus</li>
+<li><strong>Information zur Lösung</strong> (<code>info</code>): Über
+dem Eingang des Krameramtshauses begrüßt ein Türsturzrelief die Besucher
+mit dem lateinischen Spruch „Habent sua fata libelli“ – „Bücher haben
+ihr Schicksal“. Geschaffen wurde es von Hilde Schürk-Frisch; mit dem
+vielsagenden Hinweis spielt es auf die wechselvolle Zweckbestimmung des
+Hauses an. Seit 1588 ist der Bau am Alter Steinweg das Haus der
+Kramer-Gilde. Während des Friedenskongresses wohnte hier die Delegation
+der Niederlande – heute beherbergt er das Haus der Niederlande:
+Einrichtungen, die sich in Forschung, Lehre und wissenschaftlicher
+Dienstleistung den Niederlanden und Flandern widmen. Gekrönt wird der
+geschichtsträchtige Giebel vom münsterischen Stadtwappen.</li>
+<li><strong>Kategorie-ID</strong> (<code>category</code>): detail</li>
+<li><strong>Status</strong> (<code>status</code>): published</li>
+<li><strong>Stations-ID</strong> (<code>id</code>):
+ein-lateinischer-spruch-ueber-der-tuer-4</li>
+<li><strong>Erstellt</strong> (<code>created_at</code>):
+2026-10-15T18:02:37+02:00</li>
+<li><strong>Zuletzt geändert</strong> (<code>updated_at</code>):
+2026-10-15T18:02:37+02:00</li>
+<li><strong>Index der richtigen Antwort</strong>
+(<code>correct_option_index</code>): 2</li>
+<li><strong>Kategoriename</strong>: Details</li>
+</ul>
+<p><strong>Antwortmöglichkeiten</strong> (<code>options</code>):</p>
+<ul>
+<li>Index 0 (Antwort-ID <code>10</code>): Bücher bewahren das Wissen
+ihrer Zeit.</li>
+<li>Index 1 (Antwort-ID <code>11</code>): Bücher erhalten ihre Bedeutung
+erst durch ihre Leser.</li>
+<li>Index 2 (Antwort-ID <code>12</code>) <strong>– richtig</strong>:
+Bücher haben ihr Schicksal.</li>
+</ul>
+<p><strong>Weiterführende Links</strong> (<code>links</code>):</p>
+<ul>
+<li>Link-ID <code>7</code>: Haus der Niederlande: Wandlungen eines
+Baudenkmals<br />
+URL: <a
+href="https://www.uni-muenster.de/HausDerNiederlande/ueber/baudenkmal.shtml"
+class="uri">https://www.uni-muenster.de/HausDerNiederlande/ueber/baudenkmal.shtml</a></li>
+<li>Link-ID <code>8</code>: Wikipedia: Haus der Niederlande<br />
+URL: <a href="https://de.wikipedia.org/wiki/Haus_der_Niederlande"
+class="uri">https://de.wikipedia.org/wiki/Haus_der_Niederlande</a></li>
+</ul>
+<p><strong>Aufgabenfoto</strong> (<code>task_image</code>):
+https://muenster-unvermutet.de/uploads/ddaa0346579215adafe89f47c938e983.jpg</p>
+<figure>
+<img
+src="https://muenster-unvermutet.de/uploads/ddaa0346579215adafe89f47c938e983.jpg"
+alt="Aufgabenfoto Station 4" />
+<figcaption aria-hidden="true">Aufgabenfoto Station 4</figcaption>
+</figure>
+<p><strong>Lösungsfoto</strong> (<code>solution_image</code>):
+https://muenster-unvermutet.de/uploads/98fde109a9a12ee4782c3b9044e1f3ca.jpg</p>
+<figure>
+<img
+src="https://muenster-unvermutet.de/uploads/98fde109a9a12ee4782c3b9044e1f3ca.jpg"
+alt="Lösungsfoto Station 4" />
+<figcaption aria-hidden="true">Lösungsfoto Station 4</figcaption>
+</figure>
+<h3 id="station-5-ein-stein-voller-geschichte">Station 5: Ein Stein
+voller Geschichte</h3>
+<ul>
+<li><strong>Nummer</strong> (<code>number</code>): 5</li>
+<li><strong>Titel / Rätselüberschrift</strong> (<code>title</code>): Ein
+Stein voller Geschichte</li>
+<li><strong>Anreißer</strong> (<code>teaser_text</code>): Ein
+unscheinbarer Gedenkstein in Münster birgt eine Geschichte von Glauben,
+Tod und einem rätselhaften Ende.</li>
+<li><strong>Hinweis</strong> (<code>hint</code>): Ein Nonnenkloster
+stand hier einst.</li>
+<li><strong>Breitengrad</strong> (<code>lat</code>):
+51.960510012411</li>
+<li><strong>Längengrad</strong> (<code>lon</code>): 7.6220804108045</li>
+<li><strong>Lösungstitel</strong> (<code>solution_title</code>):
+Ägidii-Inschriftenstein</li>
+<li><strong>Bildunterschrift</strong> (<code>solution_caption</code>):
+Lösungsfoto: „Lösung 5.jpg“ – der Ägidii-Inschriftenstein</li>
+<li><strong>Information zur Lösung</strong> (<code>info</code>): Der
+zwei Meter hohe Stein wurde von Rudolf Breilmann aus Roxel gestaltet und
+am 7.10.1964 errichtet. Erinnert werden soll mit ihm an das
+Zisterzienserkloster St. Ägidii – das erste Zisterzienserkloster im
+Bistum Münster, gegründet um 1180. Drei Seiten tragen Inschriften: Vorn
+liest man „Hier begrub die Sankt Ägidii-Pfarre 600 Jahre ihre Toten“,
+links „Hier stand das Zisterzienser Nonnenkloster Sankt Ägidii von 1181
+bis 1811“, rechts „Hier stürzte 1821 die Sankt Ägidii Klosterpfarrkirche
+ein.“</li>
+<li><strong>Kategorie-ID</strong> (<code>category</code>): history</li>
+<li><strong>Status</strong> (<code>status</code>): published</li>
+<li><strong>Stations-ID</strong> (<code>id</code>):
+ein-stein-voller-geschichte-5</li>
+<li><strong>Erstellt</strong> (<code>created_at</code>):
+2026-10-15T18:02:37+02:00</li>
+<li><strong>Zuletzt geändert</strong> (<code>updated_at</code>):
+2026-10-15T18:02:37+02:00</li>
+<li><strong>Index der richtigen Antwort</strong>
+(<code>correct_option_index</code>): 2</li>
+<li><strong>Kategoriename</strong>: Geschichte</li>
+</ul>
+<p><strong>Antwortmöglichkeiten</strong> (<code>options</code>):</p>
+<ul>
+<li>Index 0 (Antwort-ID <code>13</code>): Erstes Franziskanerkloster im
+Bistum Münster</li>
+<li>Index 1 (Antwort-ID <code>14</code>): Zweites Zisterzienserkloster
+im Bistum Münster</li>
+<li>Index 2 (Antwort-ID <code>15</code>) <strong>– richtig</strong>:
+Erstes Zisterzienserkloster im Bistum Münster</li>
+</ul>
+<p><strong>Weiterführende Links</strong> (<code>links</code>):</p>
+<ul>
+<li>Keine Links gespeichert.</li>
+</ul>
+<p><strong>Aufgabenfoto</strong> (<code>task_image</code>):
+https://muenster-unvermutet.de/uploads/8648223d375aa062079c408356e8b2f6.jpg</p>
+<figure>
+<img
+src="https://muenster-unvermutet.de/uploads/8648223d375aa062079c408356e8b2f6.jpg"
+alt="Aufgabenfoto Station 5" />
+<figcaption aria-hidden="true">Aufgabenfoto Station 5</figcaption>
+</figure>
+<p><strong>Lösungsfoto</strong> (<code>solution_image</code>):
+https://muenster-unvermutet.de/uploads/83fcd5b25b9735b52094602fd668cd4f.jpg</p>
+<figure>
+<img
+src="https://muenster-unvermutet.de/uploads/83fcd5b25b9735b52094602fd668cd4f.jpg"
+alt="Lösungsfoto Station 5" />
+<figcaption aria-hidden="true">Lösungsfoto Station 5</figcaption>
+</figure>
+<h3 id="station-6-ein-stein-mit-düsterer-sage">Station 6: Ein Stein mit
+düsterer Sage</h3>
+<ul>
+<li><strong>Nummer</strong> (<code>number</code>): 6</li>
+<li><strong>Titel / Rätselüberschrift</strong> (<code>title</code>): Ein
+Stein mit düsterer Sage</li>
+<li><strong>Anreißer</strong> (<code>teaser_text</code>): Um dieses
+Kreuz in Münster rankt sich eine düstere Sage – doch was geschah hier
+wirklich?</li>
+<li><strong>Hinweis</strong> (<code>hint</code>): Ein Heiliger wacht
+über den Ort einer düsteren Sage.</li>
+<li><strong>Breitengrad</strong> (<code>lat</code>):
+51.961233420078</li>
+<li><strong>Längengrad</strong> (<code>lon</code>): 7.6220242551069</li>
+<li><strong>Lösungstitel</strong> (<code>solution_title</code>):
+Bispingkreuz mit Nepomuk-Statue (Johannesbrücke/Bispinghof)</li>
+<li><strong>Bildunterschrift</strong> (<code>solution_caption</code>):
+Lösungsfoto: „Lösung 6.jpg“ – Bispingkreuz mit Nepomuk-Statue</li>
+<li><strong>Information zur Lösung</strong> (<code>info</code>): An der
+Stelle, die das Bispingkreuz kennzeichnet, soll einer alten Sage nach
+ein Professor von seinen Studenten erschlagen worden sein. Vermutlich
+war das Kreuz ursprünglich ein Grenzstein, der das Gebiet des
+Bispinghofes absteckte – ein Gut, das dem Bistum unterstand. Den oberen
+Abschluss bildet eine Nepomuk-Statue von Rudolf Breilmann; sie wurde
+1993 anlässlich des 1200-jährigen Stadtjubiläums aufgestellt. (Ort:
+Johannesbrücke/Bispinghof)</li>
+<li><strong>Kategorie-ID</strong> (<code>category</code>): legend</li>
+<li><strong>Status</strong> (<code>status</code>): published</li>
+<li><strong>Stations-ID</strong> (<code>id</code>):
+ein-stein-mit-duesterer-sage-6</li>
+<li><strong>Erstellt</strong> (<code>created_at</code>):
+2026-10-15T18:02:37+02:00</li>
+<li><strong>Zuletzt geändert</strong> (<code>updated_at</code>):
+2026-10-15T18:02:37+02:00</li>
+<li><strong>Index der richtigen Antwort</strong>
+(<code>correct_option_index</code>): 0</li>
+<li><strong>Kategoriename</strong>: Sagen</li>
+</ul>
+<p><strong>Antwortmöglichkeiten</strong> (<code>options</code>):</p>
+<ul>
+<li>Index 0 (Antwort-ID <code>16</code>) <strong>– richtig</strong>:
+Studenten erschlugen hier einen Professor</li>
+<li>Index 1 (Antwort-ID <code>17</code>): Studenten erschlugen hier
+einen Bürgermeister</li>
+<li>Index 2 (Antwort-ID <code>18</code>): Der Professor erschlug hier
+einen Studenten</li>
+</ul>
+<p><strong>Weiterführende Links</strong> (<code>links</code>):</p>
+<ul>
+<li>Keine Links gespeichert.</li>
+</ul>
+<p><strong>Aufgabenfoto</strong> (<code>task_image</code>):
+https://muenster-unvermutet.de/uploads/e8b506835e60a6ce978ce855778bceb2.jpg</p>
+<figure>
+<img
+src="https://muenster-unvermutet.de/uploads/e8b506835e60a6ce978ce855778bceb2.jpg"
+alt="Aufgabenfoto Station 6" />
+<figcaption aria-hidden="true">Aufgabenfoto Station 6</figcaption>
+</figure>
+<p><strong>Lösungsfoto</strong> (<code>solution_image</code>):
+https://muenster-unvermutet.de/uploads/0b3b9ec6dabb81f7ba6373c34b199698.jpg</p>
+<figure>
+<img
+src="https://muenster-unvermutet.de/uploads/0b3b9ec6dabb81f7ba6373c34b199698.jpg"
+alt="Lösungsfoto Station 6" />
+<figcaption aria-hidden="true">Lösungsfoto Station 6</figcaption>
+</figure>
+<h3 id="station-7-ein-saal-mit-einem-berühmten-namen">Station 7: Ein
+Saal mit einem berühmten Namen</h3>
+<ul>
+<li><strong>Nummer</strong> (<code>number</code>): 7</li>
+<li><strong>Titel / Rätselüberschrift</strong> (<code>title</code>): Ein
+Saal mit einem berühmten Namen</li>
+<li><strong>Anreißer</strong> (<code>teaser_text</code>): In diesem Saal
+begann eine Bewegung, die Münsters Kunstszene für immer verändern sollte
+– doch kaum jemand kennt die Geschichte dahinter.</li>
+<li><strong>Hinweis</strong> (<code>hint</code>): Benannt nach einem
+Komponisten aus Münster.</li>
+<li><strong>Breitengrad</strong> (<code>lat</code>):
+51.961537214269</li>
+<li><strong>Längengrad</strong> (<code>lon</code>): 7.6330496828049</li>
+<li><strong>Lösungstitel</strong> (<code>solution_title</code>):
+Lortzingsaal (Café Grotemeyer, heute Restaurant und Cocktailbar)</li>
+<li><strong>Bildunterschrift</strong> (<code>solution_caption</code>):
+Lösungsfoto: „Lösung 7.jpg“ – der Lortzingsaal</li>
+<li><strong>Information zur Lösung</strong> (<code>info</code>): Albert
+Lortzing gab dem Saal seinen Namen: Der berühmte Komponist („Zar und
+Zimmermann“) war von 1826 bis 1833 als Schauspieler und Sänger in
+Münster tätig – verschiedene Spielstätten und Räume der Stadt wurden
+nach ihm benannt. Einen besonderen Platz in der Kunstgeschichte nimmt
+der Saal als Geburtsstätte der „Schanze“ ein: 1919 gründeten dort junge
+Künstler im Lortzingsaal des Café Grotemeyer die Freie
+Künstlergemeinschaft Schanze, der es zu verdanken ist, dass moderne
+Kunst in Münster erstmals regelmäßig gezeigt und diskutiert wurde. Nach
+einer wechselvollen Geschichte und den Zerstörungen des Zweiten
+Weltkriegs ist von den alten Kulturstätten kaum mehr als Erinnerung
+geblieben. Heute beherbergen die Räume des historischen Lortzingsaals
+ein Restaurant mit Cocktailbar. Der Schriftzug „Lortzingsaal“ ist vor
+Ort leider nicht mehr zu finden. Der Schriftzug auf diesem Bild ist
+nachträglich nur zur Anschauung durch KI eingefügt.</li>
+<li><strong>Kategorie-ID</strong> (<code>category</code>): culture</li>
+<li><strong>Status</strong> (<code>status</code>): published</li>
+<li><strong>Stations-ID</strong> (<code>id</code>):
+ein-saal-mit-einem-beruehmten-namen-7</li>
+<li><strong>Erstellt</strong> (<code>created_at</code>):
+2026-10-15T18:02:37+02:00</li>
+<li><strong>Zuletzt geändert</strong> (<code>updated_at</code>):
+2026-10-15T18:02:37+02:00</li>
+<li><strong>Index der richtigen Antwort</strong>
+(<code>correct_option_index</code>): 2</li>
+<li><strong>Kategoriename</strong>: Kultur</li>
+</ul>
+<p><strong>Antwortmöglichkeiten</strong> (<code>options</code>):</p>
+<ul>
+<li>Index 0 (Antwort-ID <code>19</code>): Albert Lortzing:
+Operettenkomponist, bekannt für humorvolle Bühnenwerke.</li>
+<li>Index 1 (Antwort-ID <code>20</code>): Albert Lortzing: Deutscher
+Musikpädagoge und Kirchenmusiker.</li>
+<li>Index 2 (Antwort-ID <code>21</code>) <strong>– richtig</strong>:
+Albert Lortzing: Schauspieler, Sänger und Komponist.</li>
+</ul>
+<p><strong>Weiterführende Links</strong> (<code>links</code>):</p>
+<ul>
+<li>Keine Links gespeichert.</li>
+</ul>
+<p><strong>Aufgabenfoto</strong> (<code>task_image</code>):
+https://muenster-unvermutet.de/uploads/88e193900433d3b678e1eae3341a554c.jpg</p>
+<figure>
+<img
+src="https://muenster-unvermutet.de/uploads/88e193900433d3b678e1eae3341a554c.jpg"
+alt="Aufgabenfoto Station 7" />
+<figcaption aria-hidden="true">Aufgabenfoto Station 7</figcaption>
+</figure>
+<p><strong>Lösungsfoto</strong> (<code>solution_image</code>):
+https://muenster-unvermutet.de/uploads/0bd56acb6146702d6107cb3d7bfd7278.jpg</p>
+<figure>
+<img
+src="https://muenster-unvermutet.de/uploads/0bd56acb6146702d6107cb3d7bfd7278.jpg"
+alt="Lösungsfoto Station 7" />
+<figcaption aria-hidden="true">Lösungsfoto Station 7</figcaption>
+</figure>
+<h3 id="station-8-ein-zeichen-für-fernere-ziele">Station 8: Ein Zeichen
+für fernere Ziele</h3>
+<ul>
+<li><strong>Nummer</strong> (<code>number</code>): 8</li>
+<li><strong>Titel / Rätselüberschrift</strong> (<code>title</code>): Ein
+Zeichen für fernere Ziele</li>
+<li><strong>Anreißer</strong> (<code>teaser_text</code>): Warum befindet
+sich an dieser Mauer eine Muschel – und welche Geschichte steckt
+dahinter?</li>
+<li><strong>Hinweis</strong> (<code>hint</code>): Pilger trugen dieses
+Zeichen einst am Hut.</li>
+<li><strong>Breitengrad</strong> (<code>lat</code>): 51.963017055</li>
+<li><strong>Längengrad</strong> (<code>lon</code>): 7.6289258265</li>
+<li><strong>Lösungstitel</strong> (<code>solution_title</code>):
+Jakobsmuschel (Pilgerzeichen) an St. Lamberti</li>
+<li><strong>Bildunterschrift</strong> (<code>solution_caption</code>):
+Lösungsfoto: „Loesung 8.jpg“ – Jakobsmuschel an St. Lamberti</li>
+<li><strong>Information zur Lösung</strong> (<code>info</code>): Als
+Erkennungszeichen der Jakobspilger gilt die Muschel – getragen von
+allen, die das Grab des Heiligen Jakobus in Santiago de Compostela in
+Galizien aufsuchen. Eine Legende berichtet, der Apostel Jakobus habe
+auch in Spanien gepredigt; nach seinem Tod in Jerusalem hätten seine
+Jünger den Leichnam dorthin überführt. Seit dem Mittelalter ziehen
+Pilger aus ganz Europa nach Santiago – der Ort zählt neben Rom und
+Jerusalem zu den beliebtesten Wallfahrtszielen. Vor Ort erwerben die
+Pilger Muscheln als Beweis für die vollzogene Reise und befestigten sie
+meist an ihrem Hut. Im Jahr 2000 brachte die Fahrgemeinde Lamberti die
+Muschel an der Kirche an – als Erinnerung an eine Wallfahrt und als
+Hinweis darauf, dass Münster schon im Mittelalter an den Pilgerrouten
+lag.</li>
+<li><strong>Kategorie-ID</strong> (<code>category</code>): faith</li>
+<li><strong>Status</strong> (<code>status</code>): published</li>
+<li><strong>Stations-ID</strong> (<code>id</code>):
+ein-zeichen-fuer-fernere-ziele-8</li>
+<li><strong>Erstellt</strong> (<code>created_at</code>):
+2026-10-15T18:02:37+02:00</li>
+<li><strong>Zuletzt geändert</strong> (<code>updated_at</code>):
+2026-10-31T15:36:11+01:00</li>
+<li><strong>Index der richtigen Antwort</strong>
+(<code>correct_option_index</code>): 1</li>
+<li><strong>Kategoriename</strong>: Glaube</li>
+</ul>
+<p><strong>Antwortmöglichkeiten</strong> (<code>options</code>):</p>
+<ul>
+<li>Index 0 (Antwort-ID <code>46</code>): Eine Gedenktafel der
+Kaufmannsgilde am Markt.</li>
+<li>Index 1 (Antwort-ID <code>47</code>) <strong>– richtig</strong>: Ein
+Zeichen für den Jakobsweg, der an St. Lamberti vorbeiführt.</li>
+<li>Index 2 (Antwort-ID <code>48</code>): Das Symbol der Kaufmannsgilde
+für ihre Handelswege.</li>
+</ul>
+<p><strong>Weiterführende Links</strong> (<code>links</code>):</p>
+<ul>
+<li>Keine Links gespeichert.</li>
+</ul>
+<p><strong>Aufgabenfoto</strong> (<code>task_image</code>):
+https://muenster-unvermutet.de/uploads/e76a9da1c80efd4c72b17acc16c1a2c4.jpg</p>
+<figure>
+<img
+src="https://muenster-unvermutet.de/uploads/e76a9da1c80efd4c72b17acc16c1a2c4.jpg"
+alt="Aufgabenfoto Station 8" />
+<figcaption aria-hidden="true">Aufgabenfoto Station 8</figcaption>
+</figure>
+<p><strong>Lösungsfoto</strong> (<code>solution_image</code>):
+https://muenster-unvermutet.de/uploads/ef96c4d7f296dcae859f8d2235cad74a.jpg</p>
+<figure>
+<img
+src="https://muenster-unvermutet.de/uploads/ef96c4d7f296dcae859f8d2235cad74a.jpg"
+alt="Lösungsfoto Station 8" />
+<figcaption aria-hidden="true">Lösungsfoto Station 8</figcaption>
+</figure>
+<h3 id="station-9-eine-bedeutungsvolle-hand">Station 9: Eine
+bedeutungsvolle Hand</h3>
+<ul>
+<li><strong>Nummer</strong> (<code>number</code>): 9</li>
+<li><strong>Titel / Rätselüberschrift</strong> (<code>title</code>):
+Eine bedeutungsvolle Hand</li>
+<li><strong>Anreißer</strong> (<code>teaser_text</code>): Eine
+verwitterte Kinderhand in Münsters Kirchenmauer – und eine unheimliche
+Sage, die unter die Haut geht.</li>
+<li><strong>Hinweis</strong> (<code>hint</code>): Die Sage mahnt: Wer
+die Mutter schlägt, findet keine Ruhe.</li>
+<li><strong>Breitengrad</strong> (<code>lat</code>):
+51.958257681762</li>
+<li><strong>Längengrad</strong> (<code>lon</code>): 7.6269997441814</li>
+<li><strong>Lösungstitel</strong> (<code>solution_title</code>): Die
+Kinderhand an der Ludgerikirche</li>
+<li><strong>Bildunterschrift</strong> (<code>solution_caption</code>):
+Lösungsfoto: „Loesung 9.jpg“ – die Kinderhand an der Ludgerikirche</li>
+<li><strong>Information zur Lösung</strong> (<code>info</code>):
+Unterhalb eines Chorfensters ist hier eine Kinderhand in Sandstein
+gemeißelt – inzwischen stark verwittert. Die Sage dahinter: Ein
+widerspenstiges Kind soll seine Mutter geschlagen haben, starb und wurde
+auf dem Friedhof bei der Ludgerikirche bestattet. Wenig später, so heißt
+es, wuchs seine rechte Hand aus dem Grab hervor. So oft man den Hügel
+auch mit neuer Erde überdeckte – die Hand, die die Mutter geschlagen
+hatte, tauchte immer wieder auf. Erst ein Gelübde brach den Bann: Die
+Hand sollte zur Warnung an der Kirchenmauer in Stein verewigt werden.
+Und siehe da – kaum war der Bildhauer mit seiner Arbeit fertig, war die
+tote Hand aus dem Grab verschwunden.</li>
+<li><strong>Kategorie-ID</strong> (<code>category</code>): legend</li>
+<li><strong>Status</strong> (<code>status</code>): published</li>
+<li><strong>Stations-ID</strong> (<code>id</code>):
+eine-bedeutungsvolle-hand-9</li>
+<li><strong>Erstellt</strong> (<code>created_at</code>):
+2026-10-15T18:02:37+02:00</li>
+<li><strong>Zuletzt geändert</strong> (<code>updated_at</code>):
+2026-10-15T18:02:37+02:00</li>
+<li><strong>Index der richtigen Antwort</strong>
+(<code>correct_option_index</code>): 1</li>
+<li><strong>Kategoriename</strong>: Sagen</li>
+</ul>
+<p><strong>Antwortmöglichkeiten</strong> (<code>options</code>):</p>
+<ul>
+<li>Index 0 (Antwort-ID <code>25</code>): Die Hand eines Baumeisters als
+Signatur des Gotteshauses.</li>
+<li>Index 1 (Antwort-ID <code>26</code>) <strong>– richtig</strong>: Die
+Hand eines Kindes, das seine Mutter schlug und keine Ruhe fand.</li>
+<li>Index 2 (Antwort-ID <code>27</code>): Eine Segenshand, die Gläubige
+willkommen heißt.</li>
+</ul>
+<p><strong>Weiterführende Links</strong> (<code>links</code>):</p>
+<ul>
+<li>Keine Links gespeichert.</li>
+</ul>
+<p><strong>Aufgabenfoto</strong> (<code>task_image</code>):
+https://muenster-unvermutet.de/uploads/9599ae8db5b8cd0487b0928f60d1225d.jpg</p>
+<figure>
+<img
+src="https://muenster-unvermutet.de/uploads/9599ae8db5b8cd0487b0928f60d1225d.jpg"
+alt="Aufgabenfoto Station 9" />
+<figcaption aria-hidden="true">Aufgabenfoto Station 9</figcaption>
+</figure>
+<p><strong>Lösungsfoto</strong> (<code>solution_image</code>):
+https://muenster-unvermutet.de/uploads/1ba26bff23d6d87b6ff54ade4b813924.jpg</p>
+<figure>
+<img
+src="https://muenster-unvermutet.de/uploads/1ba26bff23d6d87b6ff54ade4b813924.jpg"
+alt="Lösungsfoto Station 9" />
+<figcaption aria-hidden="true">Lösungsfoto Station 9</figcaption>
+</figure>
+<h3 id="station-10-ein-echter-heiliger">Station 10: Ein echter
+Heiliger</h3>
+<ul>
+<li><strong>Nummer</strong> (<code>number</code>): 10</li>
+<li><strong>Titel / Rätselüberschrift</strong> (<code>title</code>): Ein
+echter Heiliger</li>
+<li><strong>Anreißer</strong> (<code>teaser_text</code>): Ein Heiliger,
+ein eifersüchtiger König und ein tödliches Geheimnis – doch die wahre
+Geschichte geht ganz anders.</li>
+<li><strong>Hinweis</strong> (<code>hint</code>): Er starb, weil er ein
+Geheimnis nicht verriet.</li>
+<li><strong>Breitengrad</strong> (<code>lat</code>):
+51.956845741207</li>
+<li><strong>Längengrad</strong> (<code>lon</code>): 7.6191208116408</li>
+<li><strong>Lösungstitel</strong> (<code>solution_title</code>):
+Johannes-Nepomuk-Denkmal</li>
+<li><strong>Bildunterschrift</strong> (<code>solution_caption</code>):
+Lösungsfoto: „Loesung 10.jpg“ – das Johannes-Nepomuk-Denkmal</li>
+<li><strong>Information zur Lösung</strong> (<code>info</code>): Die
+berühmteste Erzählung über den Heiligen Johannes Nepomuk (ca.
+1345–1393): Weil er das Beichtgeheimnis bewahrte, soll der Beichtvater
+der Königin von Böhmen mit dem Leben bezahlt haben. Grund war der
+eifersüchtige König Wenzel IV., der seine Gemahlin (Sophia bzw. Johanna)
+der Untreue verdächtigte. Mit Todesdrohung verlangte er von Nepomuk zu
+erfahren, was ihm die Königin gebeichtet hatte – doch Nepomuk schwieg
+beharrlich. Daraufhin ließ der König ihn foltern und in der Nacht des
+20. März 1393 von der Prager Karlsbrücke in die Moldau werfen, wo er
+ertrank. Was die Forschung heute ergänzt: Diese Legende entstand erst
+Jahrzehnte nach Nepomuks Tod. In Wahrheit war seine Hinrichtung Folge
+eines harten kirchenpolitischen Ringens zwischen Wenzel IV. und dem
+Prager Erzbischof Johann von Jenstein. Als Generalvikar des Erzbischofs
+durchkreuzte Nepomuk die Pläne des Königs, der Einfluss der Diözese
+sollte durch ein neues Bistum geschmälert werden. Zudem bestätigte
+Nepomuk in einem Eilverfahren die Wahl eines Abtes, der nicht dem
+Wunschkandidaten des Königs entsprach. Den Preis dafür zahlte er
+stellvertretend für den geflohenen Erzbischof: festgenommen, gefoltert,
+getötet. (Quellen: Erzbistum Köln; Ökumenisches Heiligenlexikon)</li>
+<li><strong>Kategorie-ID</strong> (<code>category</code>): faith</li>
+<li><strong>Status</strong> (<code>status</code>): published</li>
+<li><strong>Stations-ID</strong> (<code>id</code>):
+ein-echter-heiliger-10</li>
+<li><strong>Erstellt</strong> (<code>created_at</code>):
+2026-10-15T18:02:37+02:00</li>
+<li><strong>Zuletzt geändert</strong> (<code>updated_at</code>):
+2026-10-15T18:02:37+02:00</li>
+<li><strong>Index der richtigen Antwort</strong>
+(<code>correct_option_index</code>): 2</li>
+<li><strong>Kategoriename</strong>: Glaube</li>
+</ul>
+<p><strong>Antwortmöglichkeiten</strong> (<code>options</code>):</p>
+<ul>
+<li>Index 0 (Antwort-ID <code>28</code>): Er starb, weil er den König
+beleidigte.</li>
+<li>Index 1 (Antwort-ID <code>29</code>): Er starb, weil er seine Heimat
+verraten hatte.</li>
+<li>Index 2 (Antwort-ID <code>30</code>) <strong>– richtig</strong>: Er
+starb, weil er ein Geheimnis nicht verriet.</li>
+</ul>
+<p><strong>Weiterführende Links</strong> (<code>links</code>):</p>
+<ul>
+<li>Keine Links gespeichert.</li>
+</ul>
+<p><strong>Aufgabenfoto</strong> (<code>task_image</code>):
+https://muenster-unvermutet.de/uploads/3af3bb43709c8c1ef73c9b578bcf1948.jpg</p>
+<figure>
+<img
+src="https://muenster-unvermutet.de/uploads/3af3bb43709c8c1ef73c9b578bcf1948.jpg"
+alt="Aufgabenfoto Station 10" />
+<figcaption aria-hidden="true">Aufgabenfoto Station 10</figcaption>
+</figure>
+<p><strong>Lösungsfoto</strong> (<code>solution_image</code>):
+https://muenster-unvermutet.de/uploads/f4ea9115f31ef3e955681323093320b9.jpg</p>
+<figure>
+<img
+src="https://muenster-unvermutet.de/uploads/f4ea9115f31ef3e955681323093320b9.jpg"
+alt="Lösungsfoto Station 10" />
+<figcaption aria-hidden="true">Lösungsfoto Station 10</figcaption>
+</figure>
+<h3 id="station-11-ein-reiter-nicht-nur-für-münster-wichtig">Station 11:
+Ein Reiter, nicht nur für Münster wichtig</h3>
+<ul>
+<li><strong>Nummer</strong> (<code>number</code>): 11</li>
+<li><strong>Titel / Rätselüberschrift</strong> (<code>title</code>): Ein
+Reiter, nicht nur für Münster wichtig</li>
+<li><strong>Anreißer</strong> (<code>teaser_text</code>): Ein Reiter,
+der Krieg und Frieden beeinflusste – welche Mission machte ihn zum
+Symbol für europäische Geschichte?</li>
+<li><strong>Hinweis</strong> (<code>hint</code>): Er ritt 1648 zwischen
+zwei Städten – und brachte endlich Frieden.</li>
+<li><strong>Breitengrad</strong> (<code>lat</code>):
+51.962610399919</li>
+<li><strong>Längengrad</strong> (<code>lon</code>): 7.6293322116413</li>
+<li><strong>Lösungstitel</strong> (<code>solution_title</code>): Der
+Friedensreiter am Haus Salzstraße 2</li>
+<li><strong>Bildunterschrift</strong> (<code>solution_caption</code>):
+Lösungsfoto: „Loesung 11.jpg“ – der Friedensreiter am Haus Salzstraße
+2</li>
+<li><strong>Information zur Lösung</strong> (<code>info</code>): Am Haus
+Salzstraße 2 ist der Friedensreiter zu sehen – während der fünfjährigen
+Friedensverhandlungen wurde er zum allgemein bekannten Sinnbild des
+Westfälischen Friedens. Als Postkuriere trugen die Reiter Botschaften
+und Vertragsentwürfe zwischen den beiden Verhandlungsorten Münster und
+Osnabrück hin und her – und wurden so zu Garanten dafür, dass der
+Dreißigjährige Krieg ein Ende fand. Als 1648 die Friedensverträge
+geschlossen waren, verbreiteten sie selbst die frohe Nachricht: „Jo,
+gantz Münster, Osnabrugg und alle Welt ist froh“. Zum Jubiläum „350
+Jahre Westfälischer Friede“ baute man die alten Wege der Kuriere zu
+einer 115 Kilometer langen Friedensroute aus, die heute Wanderer, Reiter
+und Radfahrer anzieht. Stationen der Strecke: Greven, Ladbergen,
+Tecklenburg, Lengerich, Lienen, Bad Iburg, Hagen und Hasbergen – das
+Ziel ist das Historische Rathaus von Osnabrück.</li>
+<li><strong>Kategorie-ID</strong> (<code>category</code>): history</li>
+<li><strong>Status</strong> (<code>status</code>): published</li>
+<li><strong>Stations-ID</strong> (<code>id</code>):
+ein-reiter-nicht-nur-fuer-muenster-wichtig-11</li>
+<li><strong>Erstellt</strong> (<code>created_at</code>):
+2026-10-15T18:02:37+02:00</li>
+<li><strong>Zuletzt geändert</strong> (<code>updated_at</code>):
+2026-10-15T18:02:37+02:00</li>
+<li><strong>Index der richtigen Antwort</strong>
+(<code>correct_option_index</code>): 1</li>
+<li><strong>Kategoriename</strong>: Geschichte</li>
+</ul>
+<p><strong>Antwortmöglichkeiten</strong> (<code>options</code>):</p>
+<ul>
+<li>Index 0 (Antwort-ID <code>31</code>): Ein Denkmal für die
+siegreichen Reitergeneräle des Krieges.</li>
+<li>Index 1 (Antwort-ID <code>32</code>) <strong>– richtig</strong>: Ein
+Reiter, der als Bote zwischen zwei Städten unterwegs war.</li>
+<li>Index 2 (Antwort-ID <code>33</code>): Ein Wahrzeichen für den Handel
+mit Salz auf dieser Straße.</li>
+</ul>
+<p><strong>Weiterführende Links</strong> (<code>links</code>):</p>
+<ul>
+<li>Keine Links gespeichert.</li>
+</ul>
+<p><strong>Aufgabenfoto</strong> (<code>task_image</code>):
+https://muenster-unvermutet.de/uploads/fde2dda1267ab0c60357a6b228dbe7d6.jpg</p>
+<figure>
+<img
+src="https://muenster-unvermutet.de/uploads/fde2dda1267ab0c60357a6b228dbe7d6.jpg"
+alt="Aufgabenfoto Station 11" />
+<figcaption aria-hidden="true">Aufgabenfoto Station 11</figcaption>
+</figure>
+<p><strong>Lösungsfoto</strong> (<code>solution_image</code>):
+https://muenster-unvermutet.de/uploads/662f201569b8d8c5d17f93b86951cf67.jpg</p>
+<figure>
+<img
+src="https://muenster-unvermutet.de/uploads/662f201569b8d8c5d17f93b86951cf67.jpg"
+alt="Lösungsfoto Station 11" />
+<figcaption aria-hidden="true">Lösungsfoto Station 11</figcaption>
+</figure>
+<h3
+id="station-12-ein-kleines-männchen-lässt-münster-schmunzeln">Station
+12: Ein kleines Männchen lässt Münster schmunzeln</h3>
+<ul>
+<li><strong>Nummer</strong> (<code>number</code>): 12</li>
+<li><strong>Titel / Rätselüberschrift</strong> (<code>title</code>): Ein
+kleines Männchen lässt Münster schmunzeln</li>
+<li><strong>Anreißer</strong> (<code>teaser_text</code>): Ein kleines
+Männchen, eine nächtliche Aktion und zwei geheime Urheber – Münsters
+Prinzipalmarkt wurde plötzlich zum Rätsel.</li>
+<li><strong>Hinweis</strong> (<code>hint</code>): 1995 tauchte er
+einfach auf – und niemand wusste, von wem.</li>
+<li><strong>Breitengrad</strong> (<code>lat</code>): 51.9612736585</li>
+<li><strong>Längengrad</strong> (<code>lon</code>): 7.62768614208</li>
+<li><strong>Lösungstitel</strong> (<code>solution_title</code>): Der
+Lesende vor der Geschäftsstelle der Westfälischen Nachrichten</li>
+<li><strong>Bildunterschrift</strong> (<code>solution_caption</code>):
+Lösungsfoto: „Loesung 12.jpg“ – der Lesende am Prinzipalmarkt</li>
+<li><strong>Information zur Lösung</strong> (<code>info</code>): 1995
+tauchte unter dem Bogen vor der Geschäftsstelle der Westfälischen
+Nachrichten am Prinzipalmarkt plötzlich ein Lesender auf – einfach so,
+lustig und witzig. Woher er kam und wozu er gut war, rätselten viele
+Münsteraner; das Männchen brachte sie zum Nachdenken. Von den Künstlern
+war zunächst keine Spur. Erst nach einem Aufruf in den Westfälischen
+Nachrichten vom 11.3.1995 meldeten sich die Schöpfer: die damals
+22-jährigen Metallbauer-Azubis Hannes Rademacher und Jan Totzek, denen
+die Idee in einem kreativen Anflug bei Langeweile in der Berufsschule
+gekommen war. Ihr Ziel: die Blicke der Münsteraner auf die kleinen,
+hübschen und amüsanten Details ihres Stadtbilds lenken. Nach
+konspirativen Vorbereitungen montierten sie das Männeken nachts an
+seinen Platz.<br />
+Bonus: Bitte schaut mal nach oben. Ganz unvermutet und fast immer
+übersehen, findet ihr hier ein wunderschönes Decken-Mosaik. Darauf
+aufmerksam gemacht hat <span class="citation"
+data-cites="stephan">@stephan</span>. architekt. Link siehe unten</li>
+<li><strong>Kategorie-ID</strong> (<code>category</code>): art</li>
+<li><strong>Status</strong> (<code>status</code>): published</li>
+<li><strong>Stations-ID</strong> (<code>id</code>):
+ein-kleines-maennchen-laesst-muenster-schmunzeln-12</li>
+<li><strong>Erstellt</strong> (<code>created_at</code>):
+2026-10-15T18:02:37+02:00</li>
+<li><strong>Zuletzt geändert</strong> (<code>updated_at</code>):
+2026-12-01T13:18:34+01:00</li>
+<li><strong>Index der richtigen Antwort</strong>
+(<code>correct_option_index</code>): 2</li>
+<li><strong>Kategoriename</strong>: Kunst</li>
+</ul>
+<p><strong>Antwortmöglichkeiten</strong> (<code>options</code>):</p>
+<ul>
+<li>Index 0 (Antwort-ID <code>98</code>): Ein Denkmal für die
+Pressefreiheit, gestiftet vom Verlag.</li>
+<li>Index 1 (Antwort-ID <code>99</code>): Ein Kunstwerk junger
+Handwerker, das hier ganz offiziell angekauft wurde.</li>
+<li>Index 2 (Antwort-ID <code>100</code>) <strong>– richtig</strong>:
+Ein Kunstwerk, das heimlich über Nacht an seinem Platz erschien.</li>
+</ul>
+<p><strong>Weiterführende Links</strong> (<code>links</code>):</p>
+<ul>
+<li>Link-ID <code>16</code>: Von <span class="citation"
+data-cites="stephan">@stephan</span>. architekt Mosaik<br />
+URL: <a href="https://www.youtube.com/shorts/5g1PI3ZKQAE"
+class="uri">https://www.youtube.com/shorts/5g1PI3ZKQAE</a></li>
+</ul>
+<p><strong>Aufgabenfoto</strong> (<code>task_image</code>):
+https://muenster-unvermutet.de/uploads/6f2656a64701a70a593c84286680b81f.jpg</p>
+<figure>
+<img
+src="https://muenster-unvermutet.de/uploads/6f2656a64701a70a593c84286680b81f.jpg"
+alt="Aufgabenfoto Station 12" />
+<figcaption aria-hidden="true">Aufgabenfoto Station 12</figcaption>
+</figure>
+<p><strong>Lösungsfoto</strong> (<code>solution_image</code>):
+https://muenster-unvermutet.de/uploads/061226515b197ba6e7626bac49dfa7ae.jpg</p>
+<figure>
+<img
+src="https://muenster-unvermutet.de/uploads/061226515b197ba6e7626bac49dfa7ae.jpg"
+alt="Lösungsfoto Station 12" />
+<figcaption aria-hidden="true">Lösungsfoto Station 12</figcaption>
+</figure>
+<h3 id="station-13-münster-im-streik">Station 13: Münster im Streik</h3>
+<ul>
+<li><strong>Nummer</strong> (<code>number</code>): 13</li>
+<li><strong>Titel / Rätselüberschrift</strong> (<code>title</code>):
+Münster im Streik</li>
+<li><strong>Anreißer</strong> (<code>teaser_text</code>): So nicht liebe
+Obrigkeit. Münster im Ausnahmezustand.</li>
+<li><strong>Hinweis</strong> (<code>hint</code>): Wer durstig war,
+sollte hier 1895 nach 23 Uhr lieber schweigen.</li>
+<li><strong>Breitengrad</strong> (<code>lat</code>):
+51.961683030785</li>
+<li><strong>Längengrad</strong> (<code>lon</code>): 7.62836819815</li>
+<li><strong>Lösungstitel</strong> (<code>solution_title</code>): Der
+Prinzipalmarkt – Schauplatz des Münsterschen Bierkriegs</li>
+<li><strong>Bildunterschrift</strong> (<code>solution_caption</code>):
+Lösungsfoto: „Loesung 13.jpg“ – der Prinzipalmarkt, Ort des
+Bierkriegs</li>
+<li><strong>Information zur Lösung</strong> (<code>info</code>): Ende
+des 19. Jahrhunderts wehrten sich Münsters Wirtshausbesucher mit einer
+ungewöhnlichen Protestaktion gegen die Vorverlegung der Sperrstunde –
+der „Münstersche Bierkrieg“. 1895 wollten die preußisch-protestantischen
+Ordnungsbehörden die bereits seit 1885 angedrohte Schließung der
+Wirtshäuser um 23 Uhr endlich durchsetzen. Die münsterische Bevölkerung
+empfand das als Angriff auf ihre individuelle Freiheit. Und so kam es,
+was kommen musste: Trotz angedrohter Geld- und Gefängnisstrafen
+versammelten sich in den ersten sieben Oktobernächten die
+Wirtshausbesucher nach 23 Uhr auf dem Prinzipalmarkt, tranken Bier und
+sangen Lieder. Zahlreiche Zecher mussten dabei im sogenannten „Höffken“
+übernachten – einer Arrestzelle hinter dem Rathaus. Nach sieben Nächten
+gab der Oberbürgermeister Karl Windthorst nach: Die neue Sperrstunde
+wurde nicht mehr durchgesetzt.</li>
+<li><strong>Kategorie-ID</strong> (<code>category</code>): history</li>
+<li><strong>Status</strong> (<code>status</code>): published</li>
+<li><strong>Stations-ID</strong> (<code>id</code>):
+muenster-im-streik-13</li>
+<li><strong>Erstellt</strong> (<code>created_at</code>):
+2026-10-15T18:02:37+02:00</li>
+<li><strong>Zuletzt geändert</strong> (<code>updated_at</code>):
+2026-10-15T18:02:37+02:00</li>
+<li><strong>Index der richtigen Antwort</strong>
+(<code>correct_option_index</code>): 1</li>
+<li><strong>Kategoriename</strong>: Geschichte</li>
+</ul>
+<p><strong>Antwortmöglichkeiten</strong> (<code>options</code>):</p>
+<ul>
+<li>Index 0 (Antwort-ID <code>37</code>): Die Bürger protestierten gegen
+eine Bier-Steuer.</li>
+<li>Index 1 (Antwort-ID <code>38</code>) <strong>– richtig</strong>: Die
+Bürger wehrten sich gegen eine frühere Sperrstunde.</li>
+<li>Index 2 (Antwort-ID <code>39</code>): Die Wirte streikten gegen zu
+hohe Pacht.</li>
+</ul>
+<p><strong>Weiterführende Links</strong> (<code>links</code>):</p>
+<ul>
+<li>Keine Links gespeichert.</li>
+</ul>
+<p><strong>Aufgabenfoto</strong> (<code>task_image</code>):
+https://muenster-unvermutet.de/uploads/d199cad66ab3ee15948e1b7ffd21ee9f.jpg</p>
+<figure>
+<img
+src="https://muenster-unvermutet.de/uploads/d199cad66ab3ee15948e1b7ffd21ee9f.jpg"
+alt="Aufgabenfoto Station 13" />
+<figcaption aria-hidden="true">Aufgabenfoto Station 13</figcaption>
+</figure>
+<p><strong>Lösungsfoto</strong> (<code>solution_image</code>):
+https://muenster-unvermutet.de/uploads/666836a1800035fe1d1f6b1103156ff9.jpg</p>
+<figure>
+<img
+src="https://muenster-unvermutet.de/uploads/666836a1800035fe1d1f6b1103156ff9.jpg"
+alt="Lösungsfoto Station 13" />
+<figcaption aria-hidden="true">Lösungsfoto Station 13</figcaption>
+</figure>
+<h3 id="station-14-wo-der-panther-seinen-ersten-auftritt-hatte">Station
+14: Wo der Panther seinen ersten Auftritt hatte</h3>
+<ul>
+<li><strong>Nummer</strong> (<code>number</code>): 14</li>
+<li><strong>Titel / Rätselüberschrift</strong> (<code>title</code>): Wo
+der Panther seinen ersten Auftritt hatte</li>
+<li><strong>Anreißer</strong> (<code>teaser_text</code>): Im „Elefanten“
+in Münster sorgte einst eine ungewöhnliche List für Aufsehen – doch wer
+kam auf die Idee?</li>
+<li><strong>Hinweis</strong> (<code>hint</code>): In diesem Club durften
+zwei junge Musiker nur unter Aufsicht auf die Bühne.</li>
+<li><strong>Breitengrad</strong> (<code>lat</code>):
+51.963656643127</li>
+<li><strong>Längengrad</strong> (<code>lon</code>): 7.62831986746</li>
+<li><strong>Lösungstitel</strong> (<code>solution_title</code>): Der
+Elefant (Club) am Roggenmarkt 15</li>
+<li><strong>Bildunterschrift</strong> (<code>solution_caption</code>):
+Lösungsfoto: „Loesung 14.jpg“ – der Elefant (Club) am Roggenmarkt</li>
+<li><strong>Information zur Lösung</strong> (<code>info</code>): „Der
+Elefant“ war eine feste Größe im münsterschen Nachtleben, bis der Club
+im Februar 2019 für immer schloss. Erzählt wird aus dieser Zeit eine
+charmante Anekdote aus den Anfängen zweier späterer Stars: Udo
+Lindenberg und Steffi Stephan standen hier in den 1960er-Jahren als
+junge Musiker auf der Bühne. Die war für die beiden streng genommen noch
+verboten – das Jugendamt mahnte sie wegen ihres Alters ab. Die Lösung
+des Problems war Steffis Mutter: Sie setzte sich neben die Bühne und
+strickte. Damit galt die nötige Aufsicht als geleistet, der Auftritt
+konnte stattfinden. Bis heute erinnert das Schild mit dem Elefanten-Logo
+an diesen legendären Club und seine Geschichten.</li>
+<li><strong>Kategorie-ID</strong> (<code>category</code>): culture</li>
+<li><strong>Status</strong> (<code>status</code>): published</li>
+<li><strong>Stations-ID</strong> (<code>id</code>):
+wo-der-panther-seinen-ersten-auftritt-hatte-14</li>
+<li><strong>Erstellt</strong> (<code>created_at</code>):
+2026-10-15T18:02:37+02:00</li>
+<li><strong>Zuletzt geändert</strong> (<code>updated_at</code>):
+2026-10-15T18:02:37+02:00</li>
+<li><strong>Index der richtigen Antwort</strong>
+(<code>correct_option_index</code>): 1</li>
+<li><strong>Kategoriename</strong>: Kultur</li>
+</ul>
+<p><strong>Antwortmöglichkeiten</strong> (<code>options</code>):</p>
+<ul>
+<li>Index 0 (Antwort-ID <code>40</code>): Die Musiker durften nur
+mittags auftreten, wenn keine Gäste im Club waren.</li>
+<li>Index 1 (Antwort-ID <code>41</code>) <strong>– richtig</strong>:
+Eine strickende Mutter neben der Bühne erfüllte die Auflagen des
+Jugendamts.</li>
+<li>Index 2 (Antwort-ID <code>42</code>): Ein Vater der Band tauchte als
+Aufpasser auf und sammelte die Eintritte.</li>
+</ul>
+<p><strong>Weiterführende Links</strong> (<code>links</code>):</p>
+<ul>
+<li>Keine Links gespeichert.</li>
+</ul>
+<p><strong>Aufgabenfoto</strong> (<code>task_image</code>):
+https://muenster-unvermutet.de/uploads/cf5114c0804e3d35a2e24be76ca81c0d.jpg</p>
+<figure>
+<img
+src="https://muenster-unvermutet.de/uploads/cf5114c0804e3d35a2e24be76ca81c0d.jpg"
+alt="Aufgabenfoto Station 14" />
+<figcaption aria-hidden="true">Aufgabenfoto Station 14</figcaption>
+</figure>
+<p><strong>Lösungsfoto</strong> (<code>solution_image</code>):
+https://muenster-unvermutet.de/uploads/a89b569a37d24a09d5b5e641a20501f7.jpg</p>
+<figure>
+<img
+src="https://muenster-unvermutet.de/uploads/a89b569a37d24a09d5b5e641a20501f7.jpg"
+alt="Lösungsfoto Station 14" />
+<figcaption aria-hidden="true">Lösungsfoto Station 14</figcaption>
+</figure>
+<h3
+id="station-15-wem-zu-ehren-gab-es-hinter-der-st.-johannes-kapelle-besondere-räume">Station
+15: Wem zu Ehren gab es hinter der St.-Johannes-Kapelle besondere
+Räume?</h3>
+<ul>
+<li><strong>Nummer</strong> (<code>number</code>): 15</li>
+<li><strong>Titel / Rätselüberschrift</strong> (<code>title</code>): Wem
+zu Ehren gab es hinter der St.-Johannes-Kapelle besondere Räume?</li>
+<li><strong>Anreißer</strong> (<code>teaser_text</code>): Heute ist
+alles verschwunden, aber worum ging es überhaupt?</li>
+<li><strong>Hinweis</strong> (<code>hint</code>): Alle waren weit über
+Münster hinaus bekannt</li>
+<li><strong>Breitengrad</strong> (<code>lat</code>): 51.966104</li>
+<li><strong>Längengrad</strong> (<code>lon</code>): 7.624515</li>
+<li><strong>Lösungstitel</strong> (<code>solution_title</code>): Wem zu
+Ehren wurde dieses Museum gewidmet?</li>
+<li><strong>Bildunterschrift</strong> (<code>solution_caption</code>):
+Bei den Koordinaten stand früher die Johanniter Kommende. In ihr war das
+Museum untergebracht.</li>
+<li><strong>Information zur Lösung</strong> (<code>info</code>): Das
+„Drei-Frauen-Museum“ in Münster ist ein heute vermutlich wenig bekanntes
+Kapitel der münsterschen Kulturgeschichte. Gegründet wurde das
+3-Frauen-Museum 1932 und 1937 wurde es schon wieder aufgelöst und fand
+eine andere Bestimmung.<br />
+Das Museum wurde in den Räumen der ehemaligen Johanniterkommende in
+Münster<br />
+eingerichtet. (Im 2. Weltkrieg zerstört)<br />
+Die Initiative ging auf einen Kreis von Droste-Verehrern zurück, der
+bereits 1928 die Gründung eines Museums und einer literarischen
+Gesellschaft beschlossen hatte.<br />
+Besonders interessant ist, dass seine Geschichte genau in die Zeit des
+politischen Umbruchs von der Weimarer Republik zum Nationalsozialismus
+fällt. Wieviel dies mit der schnellen Schließung oder ob überhaupt, zu
+tun hat, ist nicht bekannt.<br />
+Die Werke sind heute vielerorts verteilt, einige gingen in den
+politischen Wirren der Zeit verloren.<br />
+Das Drei-Frauen-Museum wurde offenbar nicht aus einem einzigen Grund
+geschlossen. Vielmehr wurde es schrittweise aufgelöst und seine drei
+Abteilungen gingen unterschiedliche Wege.<br />
+Leider gibt es insgesamt nur sehr wenige Informationen über dieses
+Museum.</li>
+<li><strong>Kategorie-ID</strong> (<code>category</code>): art</li>
+<li><strong>Status</strong> (<code>status</code>): published</li>
+<li><strong>Stations-ID</strong> (<code>id</code>):
+etwas-seltenes-15</li>
+<li><strong>Erstellt</strong> (<code>created_at</code>):
+2026-11-09T16:00:45+01:00</li>
+<li><strong>Zuletzt geändert</strong> (<code>updated_at</code>):
+2026-11-15T15:12:02+01:00</li>
+<li><strong>Index der richtigen Antwort</strong>
+(<code>correct_option_index</code>): 2</li>
+<li><strong>Kategoriename</strong>: Kunst</li>
+</ul>
+<p><strong>Antwortmöglichkeiten</strong> (<code>options</code>):</p>
+<ul>
+<li>Index 0 (Antwort-ID <code>82</code>): Annette von Droste
+Hülshoff</li>
+<li>Index 1 (Antwort-ID <code>83</code>): Fürstin Amaile von
+Gallizin</li>
+<li>Index 2 (Antwort-ID <code>84</code>) <strong>– richtig</strong>:
+Allen 3 Künstlerinnen</li>
+<li>Index 3 (Antwort-ID <code>85</code>): Elisabeth Ney</li>
+</ul>
+<p><strong>Weiterführende Links</strong> (<code>links</code>):</p>
+<ul>
+<li>Keine Links gespeichert.</li>
+</ul>
+<p><strong>Aufgabenfoto</strong> (<code>task_image</code>):
+https://muenster-unvermutet.de/uploads/847afbbb35ea08d538de618d61297377.jpg</p>
+<p><em>Bilddatei lokal nicht vorhanden.</em></p>
+<p><strong>Lösungsfoto</strong> (<code>solution_image</code>):
+https://muenster-unvermutet.de/uploads/e2df29266b3a350fa167e4efce8c71c0.jpg</p>
+<p><em>Bilddatei lokal nicht vorhanden.</em></p>
+<h2 id="anhang-kategorien">Anhang: Kategorien</h2>
+<p>Vollständige Datensätze der Kategorien aus derselben Datenbank:</p>
+<h3 id="details">Details</h3>
+<ul>
+<li><strong>ID</strong> (<code>id</code>): detail</li>
+<li><strong>Name</strong> (<code>name</code>): Details</li>
+<li><strong>Beschreibung</strong> (<code>description</code>): Kleine
+Besonderheiten am Wegesrand.</li>
+<li><strong>Icon</strong> (<code>icon</code>): <em>nicht gesetzt
+(NULL)</em></li>
+<li><strong>Farbe</strong> (<code>color</code>): #065f46</li>
+<li><strong>Erstellt</strong> (<code>created_at</code>): 2026-10-15
+16:02:37</li>
+<li><strong>Zuletzt geändert</strong> (<code>updated_at</code>):
+2026-10-15 16:02:37</li>
+</ul>
+<h3 id="geschichte">Geschichte</h3>
+<ul>
+<li><strong>ID</strong> (<code>id</code>): history</li>
+<li><strong>Name</strong> (<code>name</code>): Geschichte</li>
+<li><strong>Beschreibung</strong> (<code>description</code>):
+Historische Ereignisse und Orte.</li>
+<li><strong>Icon</strong> (<code>icon</code>): <em>nicht gesetzt
+(NULL)</em></li>
+<li><strong>Farbe</strong> (<code>color</code>): #92400e</li>
+<li><strong>Erstellt</strong> (<code>created_at</code>): 2026-10-15
+16:02:37</li>
+<li><strong>Zuletzt geändert</strong> (<code>updated_at</code>):
+2026-10-15 16:02:37</li>
+</ul>
+<h3 id="glaube">Glaube</h3>
+<ul>
+<li><strong>ID</strong> (<code>id</code>): faith</li>
+<li><strong>Name</strong> (<code>name</code>): Glaube</li>
+<li><strong>Beschreibung</strong> (<code>description</code>): Kirchen
+und religiöse Orte.</li>
+<li><strong>Icon</strong> (<code>icon</code>): <em>nicht gesetzt
+(NULL)</em></li>
+<li><strong>Farbe</strong> (<code>color</code>): #1d4ed8</li>
+<li><strong>Erstellt</strong> (<code>created_at</code>): 2026-10-15
+16:02:37</li>
+<li><strong>Zuletzt geändert</strong> (<code>updated_at</code>):
+2026-10-15 16:02:37</li>
+</ul>
+<h3 id="kultur">Kultur</h3>
+<ul>
+<li><strong>ID</strong> (<code>id</code>): culture</li>
+<li><strong>Name</strong> (<code>name</code>): Kultur</li>
+<li><strong>Beschreibung</strong> (<code>description</code>): Kultur,
+Brauchtum und Kuriositäten.</li>
+<li><strong>Icon</strong> (<code>icon</code>): <em>nicht gesetzt
+(NULL)</em></li>
+<li><strong>Farbe</strong> (<code>color</code>): #b45309</li>
+<li><strong>Erstellt</strong> (<code>created_at</code>): 2026-10-15
+16:02:37</li>
+<li><strong>Zuletzt geändert</strong> (<code>updated_at</code>):
+2026-10-15 16:02:37</li>
+</ul>
+<h3 id="kunst">Kunst</h3>
+<ul>
+<li><strong>ID</strong> (<code>id</code>): art</li>
+<li><strong>Name</strong> (<code>name</code>): Kunst</li>
+<li><strong>Beschreibung</strong> (<code>description</code>): Kunstwerke
+und Skulpturen im Stadtbild.</li>
+<li><strong>Icon</strong> (<code>icon</code>): <em>nicht gesetzt
+(NULL)</em></li>
+<li><strong>Farbe</strong> (<code>color</code>): #9d174d</li>
+<li><strong>Erstellt</strong> (<code>created_at</code>): 2026-10-15
+16:02:37</li>
+<li><strong>Zuletzt geändert</strong> (<code>updated_at</code>):
+2026-10-15 16:02:37</li>
+</ul>
+<h3 id="sagen">Sagen</h3>
+<ul>
+<li><strong>ID</strong> (<code>id</code>): legend</li>
+<li><strong>Name</strong> (<code>name</code>): Sagen</li>
+<li><strong>Beschreibung</strong> (<code>description</code>): Sagen und
+Legenden aus Münster.</li>
+<li><strong>Icon</strong> (<code>icon</code>): <em>nicht gesetzt
+(NULL)</em></li>
+<li><strong>Farbe</strong> (<code>color</code>): #5b21b6</li>
+<li><strong>Erstellt</strong> (<code>created_at</code>): 2026-10-15
+16:02:37</li>
+<li><strong>Zuletzt geändert</strong> (<code>updated_at</code>):
+2026-10-15 16:02:37</li>
+</ul>
+  </main>
+</div>
+</body>
+</html>
