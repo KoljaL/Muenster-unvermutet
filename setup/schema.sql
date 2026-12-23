@@ -4,9 +4,9 @@ CREATE TABLE IF NOT EXISTS stations (
     title TEXT NOT NULL,
     teaser_text TEXT,
     hint TEXT NOT NULL,
-    lat NUMERIC NOT NULL,
-    lon NUMERIC NOT NULL,
-    correct_option_index INTEGER NOT NULL,
+    lat NUMERIC,
+    lon NUMERIC,
+    correct_option_index INTEGER,
     solution_title TEXT NOT NULL,
     solution_caption TEXT,
     info TEXT NOT NULL,
@@ -14,9 +14,10 @@ CREATE TABLE IF NOT EXISTS stations (
     solution_image TEXT,
     category TEXT NOT NULL,
     status TEXT NOT NULL DEFAULT 'published'
-        CHECK (status IN ('published', 'archived')),
+        CHECK (status IN ('published', 'archived', 'draft')),
     created_at TEXT NOT NULL,
-    updated_at TEXT NOT NULL
+    updated_at TEXT NOT NULL,
+    suggestion_id INTEGER UNIQUE
 );
 
 CREATE UNIQUE INDEX IF NOT EXISTS stations_number_unique ON stations(number);

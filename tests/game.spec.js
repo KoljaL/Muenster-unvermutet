@@ -164,7 +164,11 @@ test.describe('Station spielen', () => {
     await page.locator(`#list [data-station-id="${first().id}"]`).tap();
     await expect(page.locator('#sNum')).toHaveText(`Station ${first().number}`);
     await expect(page).toHaveURL(new RegExp(`station=${first().id}`));
-    await expect(page.locator('#sTeaser')).toBeHidden();
+    if (first().teaserText) {
+      await expect(page.locator('#sTeaser')).toBeVisible();
+    } else {
+      await expect(page.locator('#sTeaser')).toBeHidden();
+    }
     await expect(page.locator('#sOptions .option')).toHaveCount(first().options.length);
     await page.locator('#back').tap();
     await expect(page).not.toHaveURL(/station=/);

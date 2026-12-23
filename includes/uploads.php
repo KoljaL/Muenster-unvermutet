@@ -86,6 +86,25 @@ function delete_upload(?string $relativePath): void
     }
 }
 
+/** Entfernt ein Bild nur, wenn kein Datensatz es mehr verwendet. */
+function delete_unreferenced_upload(?string $path): void
+{
+    if (!is_managed_upload($path)) {
+        return;
+    }
+    $query = db()->prepare('SELECT 1 FROM stations WHERE task_image = ? OR solution_image = ?
+        UNION ALL SELECT 1 FROM station_suggestions WHERE task_image = ? OR solution_image = ?
+        UNION ALL SELECT 1 FROM categories WHERE icon = ? LIMIT 1');
+    $query->execute([$path, $path, $path, $path, $path]);
+    if ($query->fetchColumn()) {
+        return;
+    }
+    $file = config('upload_dir') . '/' . basename($path);
+    if (is_file($file) && !unlink($file)) {
+        throw new RuntimeException('Bild konnte nicht entfernt werden: ' . basename($path));
+    }
+}
+
 /** Prüft, ob ein gespeicherter Pfad dem kontrollierten Muster entspricht. */
 function is_managed_upload(?string $path): bool
 {

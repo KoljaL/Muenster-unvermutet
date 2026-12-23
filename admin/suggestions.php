@@ -26,7 +26,7 @@ admin_header('Vorschläge', $admin);
       <?= csrf_field() ?>
       <input type="hidden" name="id" value="<?= (int) $r['id'] ?>">
       <input type="hidden" name="action" value="reject">
-      <button class="danger small" onclick="return confirm('Vorschlag ablehnen?')">Ablehnen</button>
+      <button class="danger small" onclick="return confirm('Vorschlag archivieren?')">Archivieren</button>
     </form>
   </fieldset>
 <?php endforeach; ?>

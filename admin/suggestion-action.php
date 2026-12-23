@@ -11,11 +11,9 @@ if (($_POST['action'] ?? '') === 'reject') {
     $stmt->execute([$id]);
     if ($row = $stmt->fetch()) {
         db()->prepare("UPDATE station_suggestions SET status = 'rejected', reviewed_at = ? WHERE id = ?")->execute([now(), $id]);
-        delete_upload($row['task_image']);
-        delete_upload($row['solution_image']);
-        flash('ok', 'Vorschlag abgelehnt.');
+        flash('ok', 'Vorschlag archiviert.');
     } else {
         flash('err', 'Vorschlag nicht gefunden.');
     }
 }
-redirect('suggestions.php');
+redirect(($_POST['return'] ?? '') === 'index' ? 'index.php' : 'suggestions.php');

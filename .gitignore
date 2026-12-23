@@ -13,4 +13,8 @@ node_modules/
 /blob-report/
 /playwright/.cache/
 /playwright/.auth/
+/data/downloaded/game-migrated.sqlite
+/data/downloaded/game-migrated.sqlite-*
+/data/downloaded/game-before-update.sqlite
+/data/downloaded/game-before-update.sqlite-*
 /.playwright-data/

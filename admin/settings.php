@@ -7,12 +7,13 @@ $admin = require_admin();
 $states = ui_setting_states();
 $locationSettings = location_settings();
 $publicTexts = public_text_settings();
+$adminMap = admin_map_settings();
 $groups = [];
 foreach (UI_REGISTRY as $key => $definition) {
     $groups[$definition['group']][$key] = $definition;
 }
 
-admin_header('Einstellungen', $admin);
+admin_header('Einstellungen', $admin, '<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">');
 ?>
 <h1 class="admin-title">Feature-Einstellungen</h1>
 <p class="task-intro">Hier legst du fest, welche Funktionen Besucher auf der Webseite sehen. Änderungen gelten sofort für alle. <strong>Aus</strong> = für niemanden sichtbar, <strong>An</strong> = für alle sichtbar, <strong>Test</strong> = nur mit dem passenden Vorschau-Parameter sichtbar (z. B. <code>?preview=all</code>). Vorschau-Parameter sind keine Anmeldung oder Zugriffskontrolle. Mehr dazu unter <a href="help.php">Hilfe</a>.</p>
@@ -34,6 +35,18 @@ admin_header('Einstellungen', $admin);
       <?php endforeach; ?>
     </fieldset>
   <?php endforeach; ?>
+  <fieldset class="setting-group">
+    <legend>Kartenansicht für neue Stationen</legend>
+    <p>Verschiebe die Karte und wähle den Zoom. Die Ansicht wird mit den Einstellungen gespeichert; sie legt keinen Stationsstandort fest.</p>
+    <label for="admin-map-lat">Mittelpunkt Breitengrad</label>
+    <input id="admin-map-lat" name="admin_map[admin_map_lat]" type="text" required value="<?= h($adminMap['admin_map_lat']) ?>">
+    <label for="admin-map-lon">Mittelpunkt Längengrad</label>
+    <input id="admin-map-lon" name="admin_map[admin_map_lon]" type="text" required value="<?= h($adminMap['admin_map_lon']) ?>">
+    <label for="admin-map-zoom">Zoom</label>
+    <input id="admin-map-zoom" name="admin_map[admin_map_zoom]" type="number" min="1" max="18" required value="<?= h($adminMap['admin_map_zoom']) ?>">
+    <button type="button" class="secondary" id="admin-map-update">Kartenansicht aktualisieren</button>
+    <div id="admin-map-picker" style="height: 300px; margin-top: 1rem"></div>
+  </fieldset>
   <fieldset class="setting-group">
     <legend>Standortprüfung</legend>
     <fieldset class="setting-option">
@@ -64,6 +77,14 @@ admin_header('Einstellungen', $admin);
   <div class="admin-toolbar"><button type="submit">Einstellungen speichern</button></div>
 </form>
 <fieldset class="setting-group">
+  <legend>Stationsdatenbank aktualisieren</legend>
+  <p>Vor der Migration eine Datenbanksicherung erstellen. Die Migration erhält vorhandene Daten und kann erneut ausgeführt werden.</p>
+  <form method="post" action="migrate-stations.php">
+    <?= csrf_field() ?>
+    <button type="submit">Stationsdatenbank aktualisieren</button>
+  </form>
+</fieldset>
+<fieldset class="setting-group">
   <legend>Datenbank sichern</legend>
   <p>Lade eine Sicherung der Datenbank herunter oder stelle eine zuvor exportierte SQLite-Datei wieder her. Der Export erhält den Dateinamen <code>yyyymmdd-ms-unvermutet.sqlite</code>.</p>
   <div class="admin-toolbar">
@@ -81,4 +102,26 @@ admin_header('Einstellungen', $admin);
     <div class="admin-toolbar"><button type="submit">Datenbank importieren</button></div>
   </form>
 </fieldset>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+  (function () {
+    if (typeof L === 'undefined') return;
+    var lat = document.getElementById('admin-map-lat'), lon = document.getElementById('admin-map-lon'), zoom = document.getElementById('admin-map-zoom');
+    var map = L.map('admin-map-picker').setView([Number(lat.value), Number(lon.value)], Number(zoom.value));
+    L.tileLayer('https://tile.openstreetmap.de/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; OpenStreetMap-Mitwirkende' }).addTo(map);
+    map.on('moveend zoomend', function () {
+      if (document.activeElement !== lat) lat.value = map.getCenter().lat.toFixed(6);
+      if (document.activeElement !== lon) lon.value = map.getCenter().lng.toFixed(6);
+      if (document.activeElement !== zoom) zoom.value = map.getZoom();
+    });
+    document.getElementById('admin-map-update').addEventListener('click', function () {
+      var a = Number(lat.value.replace(',', '.')), b = Number(lon.value.replace(',', '.')), z = Number(zoom.value);
+      if (lat.value.trim() && lon.value.trim() && Number.isFinite(a) && Number.isFinite(b) && a >= -90 && a <= 90 && b >= -180 && b <= 180 && Number.isInteger(z) && z >= 1 && z <= 18) {
+        map.setView([a, b], z, { animate: false });
+      } else {
+        alert('Bitte gültige Koordinaten und eine Zoomstufe von 1 bis 18 eingeben.');
+      }
+    });
+  })();
+</script>
 <?php admin_footer();

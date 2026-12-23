@@ -370,24 +370,16 @@ Voraussetzung: PHP 8+ mit `PDO_SQLite`, `SQLite3` und `fileinfo`.
    oder den bisherigen Sicherungsweg erstellen. `setup/snapshot.sql` ist nur
    für lokale Resets gedacht und darf nicht in die Live-Datenbank importiert
    werden.
-2. Die geänderten Anwendungsdateien (`app.js`, `api/backup.php`,
-   `includes/backup.php`, `includes/config.php`, `includes/settings.php`,
-   `admin/settings.php` und `admin/help.php`) sowie
-   `data/backups/.htaccess` per SFTP/FTP hochladen. Beim Upload versteckte
-   Dateien einblenden, damit `.htaccess` mit übertragen wird. Die bestehende
-   `includes/config.local.php` und `data/game.sqlite` nicht durch
+2. Die geänderten Anwendungsdateien einschließlich `setup/schema.sql` hochladen.
+   Die bestehende `includes/config.local.php` und `data/game.sqlite` nicht durch
    Repository-Dateien ersetzen.
-3. Für dieses Update ist keine Änderung des Datenbankschemas nötig; weder
-   `setup/schema.sql` noch `setup/snapshot.sql` oder eine Datenbankmigration
-   ausführen.
-4. Für den Cronjob auf dem Webspace `backup_token` in
-   `includes/config.local.php` setzen und sicherstellen, dass PHP
-   `data/backups/` beschreiben kann. Die Fake-Position-Einstellung unter
+3. Als Administrator unter **Einstellungen → Stationsdatenbank aktualisieren**
+   die Migration ausführen. Sie erhält die bestehenden Daten und kann erneut
+   ausgeführt werden. Alternativ: `php setup/migrate_station_drafts.php`.
+   Erst danach die Stationsübersicht und die neue Bearbeitung verwenden.
+4. Unter HTTPS prüfen, dass veröffentlichte Stationen sichtbar sind und
+   Entwürfe nicht im Spiel erscheinen. Die Fake-Position-Einstellung unter
    **Einstellungen → Aufgaben** auf **Aus** lassen.
-5. Unter HTTPS testen: Spiel und Admin öffnen, **Fake Position (Dev)** bleibt
-   ausgeblendet; einen gültigen Cronjob-Aufruf durchführen und die entstandene
-   Sicherung prüfen. Zusätzlich direkt versuchen, eine Sicherungsdatei per
-   HTTP abzurufen; der Server muss den Zugriff verweigern.
 
 ### Automatisierte Tests (Playwright)
 
@@ -413,4 +405,4 @@ Getestet wird mit mobilen Profilen (iPhone 13 / WebKit und Pixel 7 / Chromium). 
 | `setup/`            | Schema, DB-Snapshot und Reset-Skript; alte Import-/Migrationsskripte in `OLD/`                                                                     |
 | `data/`, `uploads/` | SQLite-Datei bzw. Bilder, jeweils per `.htaccess` abgesichert                                                       |
 
-Stationen werden im Admin nur archiviert, nicht gelöscht. Beim Deployment auf Apache/All-Inkl müssen `data/` und `uploads/` für PHP beschreibbar sein; HTTPS wird für das Session-Cookie (`Secure`) vorausgesetzt. Testkonten vor dem Livegang ersetzen.
+Archivierte Stationen können im Admin nach Bestätigung endgültig gelöscht werden; dabei werden auch ihre stationsbezogenen Statistiken entfernt. Sicherungen bleiben erhalten. Beim Deployment auf Apache/All-Inkl müssen `data/` und `uploads/` für PHP beschreibbar sein; HTTPS wird für das Session-Cookie (`Secure`) vorausgesetzt. Testkonten vor dem Livegang ersetzen.

@@ -43,7 +43,7 @@ if (rate_limit_exceeded('track', $playerId, 120, 60)) {
 rate_limit_hit('track', $playerId);
 
 if ($stationId !== null) {
-    $statement = db()->prepare('SELECT 1 FROM stations WHERE id = ?');
+    $statement = db()->prepare("SELECT 1 FROM stations WHERE id = ? AND status = 'published'");
     $statement->execute([$stationId]);
     if (!$statement->fetchColumn()) {
         json_error(404, 'station_not_found', 'Station nicht gefunden.');

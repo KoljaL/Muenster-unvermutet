@@ -12,10 +12,10 @@ admin_header('Hilfe', $admin);
   <summary>Stationen verwalten</summary>
   <div>
     <ul>
-      <li><strong>Neue Station:</strong> Unter „Stationen“ auf „+ Neue Station“ klicken und alle Pflichtfelder ausfüllen (Titel, Hinweis, Standort, Antworten, Lösung, Aufgabenfoto).</li>
+      <li><strong>Neue Station:</strong> Unter „Stationen“ auf „+ Neue Station“ klicken. Ein Entwurf im Status „in Bearbeitung“ darf unvollständig gespeichert werden. Für die Veröffentlichung müssen alle farbig markierten Pflichtangaben erfüllt sein.</li>
       <li><strong>Nummer und ID</strong> werden automatisch vergeben, sind unveränderlich und werden daher nicht angezeigt. Die ID setzt sich beim Anlegen aus dem Titel-Slug und der Stationsnummer zusammen.</li>
-      <li><strong>Standort:</strong> Ein Klick auf die Karte setzt die Koordinaten.</li>
-      <li><strong>Archivieren</strong> blendet eine Station im Spiel aus; sie kann jederzeit wiederhergestellt werden.</li>
+      <li><strong>Standort:</strong> Neue Stationen beginnen ohne Koordinaten. Ein Klick auf die Karte setzt sie. Die anfängliche Kartenansicht wird unter „Einstellungen“ festgelegt.</li>
+      <li><strong>Archivieren</strong> blendet eine Station im Spiel aus; sie kann wieder in Bearbeitung genommen werden. Archivierte Einträge können nach Eingabe ihres Namens endgültig gelöscht werden; dabei werden auch ihre stationsbezogenen Statistiken entfernt. Sicherungen bleiben erhalten.</li>
     </ul>
   </div>
 </details>
@@ -41,8 +41,8 @@ admin_header('Hilfe', $admin);
       <li>Neue Einsendungen erscheinen zunächst als <strong>offen</strong> unter „Vorschläge“ und werden nicht automatisch veröffentlicht.</li>
       <li>Ein Klick auf den Titel oder auf „Prüfen &amp; freigeben“ öffnet das Stationsformular mit den vorgeschlagenen Texten, Koordinaten, Antworten und Bildern.</li>
       <li>Prüfe insbesondere Standort, Aufgaben- und Lösungsfoto, richtige Antwort, Kategorie und Pflichtfelder. Ändere die Inhalte direkt im Formular und speichere anschließend.</li>
-      <li>Beim Speichern wird der Vorschlag als freigegeben markiert und als neue Station veröffentlicht. Die Stations-ID und Nummer werden automatisch vergeben.</li>
-      <li>Mit „Ablehnen“ wird der Vorschlag verworfen und nicht als Station angelegt. Diese Aktion sollte nur nach einer kurzen Prüfung erfolgen.</li>
+      <li>Beim Speichern wird der Vorschlag als Station übernommen; je nach gewähltem Status bleibt er ein Entwurf, wird veröffentlicht oder archiviert. Herkunft und vorhandene Einreicherangaben bleiben im Admin-Bereich sichtbar.</li>
+      <li>Mit „Archivieren“ bleibt der Vorschlag samt Bildern erhalten und kann später bearbeitet oder endgültig gelöscht werden.</li>
     </ul>
   </div>
 </details>

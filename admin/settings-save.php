@@ -8,7 +8,7 @@ require_post();
 
 $values = $_POST['settings'] ?? null;
 $locationValues = $_POST['location'] ?? null;
-if (!is_array($values) || !is_array($locationValues) || !is_array($_POST['public_text'] ?? null)) {
+if (!is_array($values) || !is_array($locationValues) || !is_array($_POST['public_text'] ?? null) || !is_array($_POST['admin_map'] ?? null)) {
     flash('err', 'Bitte wähle für alle Optionen einen gültigen Wert.');
     redirect('settings.php');
 }
@@ -16,11 +16,13 @@ if (!is_array($values) || !is_array($locationValues) || !is_array($_POST['public
 try {
     $validatedLocationSettings = validate_location_settings($locationValues);
     $validatedPublicTexts = validate_public_text_settings($_POST['public_text']);
+    $validatedMap = validate_admin_map_settings($_POST['admin_map']);
     save_ui_settings($values);
     save_location_settings($validatedLocationSettings);
     save_public_text_settings($validatedPublicTexts);
+    save_admin_map_settings($validatedMap);
 } catch (InvalidArgumentException $error) {
-    flash('err', 'Ungültige oder unvollständige Einstellungen. Bitte prüfe das Formular.');
+    flash('err', 'Ungültige oder unvollständige Einstellungen: ' . $error->getMessage());
     redirect('settings.php');
 } catch (Throwable $error) {
     log_server_error('muenster-admin settings-save', $error);

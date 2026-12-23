@@ -6,6 +6,7 @@ require_once __DIR__ . '/../includes/database.php';
 require_once __DIR__ . '/../includes/auth.php';
 require_once __DIR__ . '/../includes/validation.php';
 require_once __DIR__ . '/../includes/uploads.php';
+require_once __DIR__ . '/../includes/station_migration.php';
 
 ini_set('display_errors', '0');
 header('X-Frame-Options: DENY');

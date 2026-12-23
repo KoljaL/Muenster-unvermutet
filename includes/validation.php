@@ -103,10 +103,14 @@ function validate_station_input(array $in): array
         'solution_caption' => clean_text($in['solution_caption'] ?? '', 300),
         'info' => clean_text($in['info'] ?? '', 8000, true),
         'category' => (string) ($in['category'] ?? ''),
-        'status' => ($in['status'] ?? 'published') === 'archived' ? 'archived' : 'published',
+        'status' => is_string($in['status'] ?? null) ? $in['status'] : '',
     ];
+    if (!in_array($s['status'], ['published', 'draft', 'archived'], true)) {
+        $errors[] = 'Ungültiger Status.';
+    }
+    $publish = $s['status'] === 'published';
     foreach (['title' => 'Titel', 'hint' => 'Hinweis', 'solution_title' => 'Lösungstitel', 'info' => 'Info-Text'] as $key => $label) {
-        if ($s[$key] === '') {
+        if ($publish && $s[$key] === '') {
             $errors[] = $label . ' ist erforderlich.';
         }
     }
@@ -115,7 +119,9 @@ function validate_station_input(array $in): array
     }
     $lat = parse_float($in['lat'] ?? '');
     $lon = parse_float($in['lon'] ?? '');
-    if ($lat === null || $lon === null || !valid_coordinates($lat, $lon)) {
+    if (($publish && ($lat === null || $lon === null))
+        || (($in['lat'] ?? '') !== '' && ($lat === null || $lat < -90 || $lat > 90))
+        || (($in['lon'] ?? '') !== '' && ($lon === null || $lon < -180 || $lon > 180))) {
         $errors[] = 'Ungültige Koordinaten.';
     }
     $s['lat'] = $lat;
@@ -124,8 +130,33 @@ function validate_station_input(array $in): array
     // Nummer und ID werden automatisch vergeben und sind unveränderlich.
     $s['number'] = null;
 
-    [$s['options'], $s['correct'], $optErrors] = clean_options($in['options'] ?? [], $in['correct'] ?? null);
-    [$s['links'], $linkErrors] = clean_links($in['link_title'] ?? [], $in['link_url'] ?? []);
+    if ($publish) {
+        [$s['options'], $s['correct'], $optErrors] = clean_options($in['options'] ?? [], $in['correct'] ?? null);
+    } else {
+        $s['options'] = [];
+        foreach (array_slice((array) ($in['options'] ?? []), 0, 4, true) as $index => $option) {
+            if (ctype_digit((string) $index) && (int) $index < 4) {
+                $s['options'][(int) $index] = clean_text($option, 500);
+            }
+        }
+        $correct = $in['correct'] ?? null;
+        $s['correct'] = is_scalar($correct) && ctype_digit((string) $correct) && (int) $correct < 4 ? (int) $correct : null;
+        $optErrors = [];
+    }
+    if ($publish) {
+        [$s['links'], $linkErrors] = clean_links($in['link_title'] ?? [], $in['link_url'] ?? []);
+    } else {
+        $s['links'] = [];
+        $titles = (array) ($in['link_title'] ?? []);
+        foreach ((array) ($in['link_url'] ?? []) as $index => $url) {
+            $title = clean_text($titles[$index] ?? '', 200);
+            $url = clean_text($url, 500);
+            if ($title !== '' || $url !== '') {
+                $s['links'][] = ['title' => $title, 'url' => $url];
+            }
+        }
+        $linkErrors = [];
+    }
     return [$s, array_merge($errors, $optErrors, $linkErrors)];
 }
 

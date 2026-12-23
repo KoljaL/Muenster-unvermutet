@@ -16,7 +16,7 @@ test.describe('Admin (lokale Testdatenbank)', () => {
   test.skip(IS_LIVE, 'Admin-Aktionen dürfen keine Live-Daten ändern');
 
   test.beforeAll(() => {
-    const databasePath = resolve(projectRoot, '.playwright-data/game.sqlite');
+    const databasePath = process.env.MS_TEST_DB || resolve(projectRoot, '.playwright-data/game.sqlite');
     const seedAdmin = `
       $db = new PDO('sqlite:' . $argv[1]);
       $hash = password_hash('${testPassword}', PASSWORD_DEFAULT);
@@ -103,7 +103,7 @@ test.describe('Admin (lokale Testdatenbank)', () => {
     await page.goto('admin/suggestions.php');
     const rejectCard = page.locator('fieldset.task-card').filter({ hasText: rejectedTitle });
     page.on('dialog', (dialog) => dialog.accept());
-    await rejectCard.getByRole('button', { name: 'Ablehnen' }).click();
+    await rejectCard.getByRole('button', { name: 'Archivieren' }).click();
     await expect(page.locator('fieldset.task-card').filter({ hasText: rejectedTitle })).toHaveCount(0);
 
     const acceptCard = page.locator('fieldset.task-card').filter({ hasText: acceptedTitle });
@@ -116,6 +116,7 @@ test.describe('Admin (lokale Testdatenbank)', () => {
     await page.locator('#lon').fill('7.6278');
     await page.locator('[name="options[0]"]').fill('Richtige Antwort');
     await page.locator('[name="options[1]"]').fill('Falsche Antwort');
+    await page.locator('#c0').check();
     await page.locator('#solution_title').fill(`${acceptedTitle} Lösung`);
     await page.locator('#task_image').setInputFiles({
       name: 'test.png',

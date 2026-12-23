@@ -5,6 +5,13 @@ require __DIR__ . '/_bootstrap.php';
 require_admin();
 require_post();
 $pdo = db();
+if (!station_drafts_ready($pdo)) {
+    flash('err', 'Bitte zuerst unter „Stationsdatenbank aktualisieren“ die Migration ausführen.');
+    redirect('settings.php');
+}
+if (($_POST['save_as'] ?? '') === 'draft') {
+    $_POST['status'] = 'draft';
+}
 
 $mode = ($_POST['mode'] ?? '') === 'update' ? 'update' : 'create';
 $origId = is_string($_POST['orig_id'] ?? null) ? $_POST['orig_id'] : '';
@@ -34,7 +41,7 @@ if ($mode === 'update') {
 }
 $suggestion = null;
 if ($mode === 'create' && $suggestionId !== null) {
-    $stmt = $pdo->prepare("SELECT * FROM station_suggestions WHERE id = ? AND status = 'pending'");
+    $stmt = $pdo->prepare("SELECT * FROM station_suggestions WHERE id = ? AND status IN ('pending', 'rejected')");
     $stmt->execute([$suggestionId]);
     $suggestion = $stmt->fetch() ?: null;
     if (!$suggestion) {
@@ -44,7 +51,9 @@ if ($mode === 'create' && $suggestionId !== null) {
 }
 
 // ID und Nummer bestimmen
-$number = $s['number'] ?? ($mode === 'update' ? (int) $existing['number'] : (int) $pdo->query('SELECT COALESCE(MAX(number), 0) + 1 FROM stations')->fetchColumn());
+$number = $s['number'] ?? ($mode === 'update' ? (int) $existing['number'] : (int) $pdo->query(
+    "SELECT MAX(COALESCE((SELECT MAX(number) FROM stations), 0), COALESCE(CAST((SELECT value FROM settings WHERE key = 'station_number_high_water') AS INTEGER), 0)) + 1"
+)->fetchColumn());
 if ($mode === 'update') {
     $id = $origId;
 } else {
@@ -89,7 +98,7 @@ if (!$errors) {
     } catch (RuntimeException $e) {
         $errors[] = $e->getMessage();
     }
-    if (!$errors && $final['task_image'] === '') {
+    if (!$errors && $s['status'] === 'published' && $final['task_image'] === '') {
         $errors[] = 'Ein Aufgabenfoto ist erforderlich.';
     }
 }
@@ -114,8 +123,11 @@ try {
     } else {
         $pdo->prepare(
             'INSERT INTO stations (number, title, teaser_text, hint, lat, lon, correct_option_index, solution_title, solution_caption,
-             info, task_image, solution_image, category, status, id, created_at, updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)'
-        )->execute(array_merge($values, [$id, $ts, $ts]));
+             info, task_image, solution_image, category, status, id, created_at, updated_at, suggestion_id) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)'
+        )->execute(array_merge($values, [$id, $ts, $ts, $suggestionId]));
+        $pdo->prepare("INSERT INTO settings (key, value, updated_at) VALUES ('station_number_high_water', ?, ?)
+            ON CONFLICT(key) DO UPDATE SET value = MAX(CAST(value AS INTEGER), CAST(excluded.value AS INTEGER)), updated_at = excluded.updated_at")
+            ->execute([(string) $number, $ts]);
     }
     $opt = $pdo->prepare('INSERT INTO options (station_id, option_index, option_text) VALUES (?, ?, ?)');
     foreach ($s['options'] as $i => $text) {
@@ -148,6 +160,13 @@ try {
 }
 
 // Ersetzte Bilder erst nach erfolgreichem Speichern entfernen.
-array_map('delete_upload', array_filter($obsolete));
+foreach (array_filter($obsolete) as $path) {
+    try {
+        delete_unreferenced_upload($path);
+    } catch (RuntimeException $error) {
+        log_server_error('station upload cleanup', $error);
+        flash('err', 'Das alte Bild konnte nicht entfernt werden. Bitte das Fehlerprotokoll prüfen.');
+    }
+}
 flash('ok', 'Station „' . $s['title'] . '“ gespeichert.');
 redirect('index.php');

@@ -54,12 +54,12 @@ export default defineConfig({
   /* Configure projects for major browsers */
   /* Das Spiel wird überwiegend auf Smartphones gespielt: iOS (WebKit) und Android (Chromium). */
   projects: [
-    { name: 'Mobile Safari', testIgnore: /admin\.spec/, use: { ...devices['iPhone 13'] } },
-    { name: 'Mobile Chrome', testIgnore: /admin\.spec/, use: { ...devices['Pixel 7'] } },
+    { name: 'Mobile Safari', testIgnore: /(admin|station-workflow)\.spec/, use: { ...devices['iPhone 13'] } },
+    { name: 'Mobile Chrome', testIgnore: /(admin|station-workflow)\.spec/, use: { ...devices['Pixel 7'] } },
     // Der Admin-Test verändert die Test-DB und läuft deshalb erst nach den Spieltests.
     {
       name: 'Admin',
-      testMatch: /admin\.spec/,
+      testMatch: /(admin|station-workflow)\.spec/,
       dependencies: ['Mobile Safari', 'Mobile Chrome'],
       use: { ...devices['iPhone 13'] },
     },
@@ -71,7 +71,7 @@ export default defineConfig({
   webServer: IS_LIVE
     ? undefined
     : {
-        command: `mkdir -p ${TEST_DB_DIR} && rm -f ${TEST_DB_DIR}/game.sqlite* && (cp data/game.sqlite ${TEST_DB_DIR}/game.sqlite 2>/dev/null || true) && sqlite3 ${TEST_DB_DIR}/game.sqlite "INSERT OR REPLACE INTO settings (key, value, updated_at) VALUES ('ui.location_gate', 'test', datetime('now'))" && MS_DB_PATH="$PWD/${TEST_DB_DIR}/game.sqlite" php -S 127.0.0.1:${LOCAL_PORT}`,
+        command: `mkdir -p ${TEST_DB_DIR} && rm -f ${TEST_DB_DIR}/game.sqlite* && (cp data/game.sqlite ${TEST_DB_DIR}/game.sqlite 2>/dev/null || true) && MS_DB_PATH="$PWD/${TEST_DB_DIR}/game.sqlite" php setup/migrate_station_drafts.php && sqlite3 ${TEST_DB_DIR}/game.sqlite "INSERT OR REPLACE INTO settings (key, value, updated_at) VALUES ('ui.location_gate', 'test', datetime('now'))" && MS_DB_PATH="$PWD/${TEST_DB_DIR}/game.sqlite" php -S 127.0.0.1:${LOCAL_PORT}`,
         url: `${LOCAL_URL}api/categories.php`,
         reuseExistingServer: false,
         stdout: 'ignore',

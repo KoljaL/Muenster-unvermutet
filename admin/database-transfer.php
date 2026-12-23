@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 require __DIR__ . '/_bootstrap.php';
+require_once __DIR__ . '/../includes/station_migration.php';
 require_admin();
 require_post();
 
@@ -83,6 +84,11 @@ try {
     if (!copy((string) $upload['tmp_name'], $temporaryPath)) {
         throw new RuntimeException('Sicherungsdatei konnte nicht kopiert werden.');
     }
+
+    $migrationDb = new PDO('sqlite:' . $temporaryPath, null, null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+    $migrationDb->exec('PRAGMA foreign_keys = ON');
+    migrate_station_drafts($migrationDb);
+    $migrationDb = null;
 
     $database = new SQLite3($temporaryPath, SQLITE3_OPEN_READONLY);
     try {

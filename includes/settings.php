@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/database.php';
+require_once __DIR__ . '/validation.php';
 
 const UI_REGISTRY = [
     'ui.suggest' => [
@@ -75,6 +76,47 @@ const UI_SETTING_STATES = ['off', 'on', 'test'];
 const LOCATION_SETTING_DEFAULTS = ['location_radius_m' => 50, 'location_max_accuracy_m' => 50];
 const LOCATION_SETTING_LIMITS = ['location_radius_m' => [5, 5000], 'location_max_accuracy_m' => [1, 500]];
 const PUBLIC_TEXT_LIMIT = 10000;
+const ADMIN_MAP_DEFAULTS = ['admin_map_lat' => 51.9622, 'admin_map_lon' => 7.6278, 'admin_map_zoom' => 16];
+
+function admin_map_settings(): array
+{
+    $values = ADMIN_MAP_DEFAULTS;
+    $rows = db()->query("SELECT key, value FROM settings WHERE key IN ('admin_map_lat', 'admin_map_lon', 'admin_map_zoom')")->fetchAll();
+    foreach ($rows as $row) {
+        $values[$row['key']] = $row['value'];
+    }
+    return validate_admin_map_settings($values);
+}
+
+function validate_admin_map_settings(array $values): array
+{
+    $lat = parse_float($values['admin_map_lat'] ?? null);
+    $lon = parse_float($values['admin_map_lon'] ?? null);
+    $zoom = filter_var($values['admin_map_zoom'] ?? null, FILTER_VALIDATE_INT);
+    if ($lat === null || $lon === null || !valid_coordinates($lat, $lon) || $zoom === false || $zoom < 1 || $zoom > 18) {
+        throw new InvalidArgumentException('Ungültige Kartenansicht.');
+    }
+    return ['admin_map_lat' => $lat, 'admin_map_lon' => $lon, 'admin_map_zoom' => $zoom];
+}
+
+function save_admin_map_settings(array $values): void
+{
+    $pdo = db();
+    $pdo->beginTransaction();
+    try {
+        $statement = $pdo->prepare('INSERT INTO settings (key, value, updated_at) VALUES (?, ?, ?)
+            ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at');
+        foreach ($values as $key => $value) {
+            $statement->execute([$key, (string) $value, now()]);
+        }
+        $pdo->commit();
+    } catch (Throwable $error) {
+        if ($pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
+        throw $error;
+    }
+}
 
 const PUBLIC_TEXT_KEYS = ['credits' => 'public_credits', 'imprint' => 'public_imprint', 'routeHint' => 'public_route_hint'];
 const PUBLIC_TEXT_DEFAULTS = [

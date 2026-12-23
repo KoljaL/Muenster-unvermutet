@@ -491,6 +491,14 @@ button.small,
 .station-item--archived {
   opacity: 0.7;
 }
+.station-item--submitted {
+  border-color: #9a6700;
+  background: #fff3cf;
+  color: #24211a;
+}
+.station-item--submitted small {
+  color: #504422;
+}
 .station-item .ico {
   flex: 0 0 44px;
   height: 44px;
@@ -577,6 +585,17 @@ button.small,
 }
 
 /* Formulare */
+.required-label {
+  color: var(--danger);
+}
+.required-label + input[type='text'],
+.required-label + textarea,
+.required-options {
+  border-color: var(--danger);
+}
+.required-label ~ input[type='file']::file-selector-button {
+  background: var(--danger);
+}
 label {
   display: block;
   margin: 14px 0 4px;
@@ -714,9 +733,15 @@ img.thumb {
   position: sticky;
   bottom: 0;
   display: flex;
+  align-items: center;
+  flex-wrap: wrap;
   gap: 10px;
   padding: 12px 0;
   background: linear-gradient(180deg, transparent, var(--bg) 40%);
+}
+.admin-sticky p {
+  flex: 1 1 100%;
+  margin: 0;
 }
 
 /* Dokumentation */
