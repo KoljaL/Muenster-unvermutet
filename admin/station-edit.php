@@ -74,7 +74,7 @@ admin_header($isNew ? 'Neue Station' : 'Station bearbeiten', $admin, $head);
 $img = static fn(string $p): string => $p !== '' ? '../' . h($p) : '';
 ?>
 <h1 class="admin-title"><?= $isNew ? 'Neue Station' : 'Station bearbeiten'. ' – ' . h($st['number']) . ' – ' . h($st['title']) ?></h1>
-<p class="task-intro">Farbig markierte Felder mit * sind zum Veröffentlichen erforderlich. Als Entwurf kannst du unvollständige Angaben speichern.</p>
+<p class="task-intro">Farbig markierte Felder mit <span class="required-mark">*</span> sind zum Veröffentlichen erforderlich. Als Entwurf kannst du unvollständige Angaben speichern.</p>
 <form method="post" action="station-save.php" enctype="multipart/form-data">
   <?= csrf_field() ?>
   <input type="hidden" name="mode" value="<?= $isNew ? 'create' : 'update' ?>">
@@ -94,25 +94,25 @@ $img = static fn(string $p): string => $p !== '' ? '../' . h($p) : '';
           <option value="draft" <?= $st['status'] === 'draft' ? 'selected' : '' ?>>in Bearbeitung</option>
           <option value="archived" <?= $st['status'] === 'archived' ? 'selected' : '' ?>>archiviert</option></select></div>
     </div>
-    <label class="required-label" for="title">Titel (Rätselüberschrift) *</label>
+    <label class="required-label" for="title">Titel (Rätselüberschrift) <span class="required-mark">*</span></label>
     <input type="text" id="title" name="title" maxlength="200" value="<?= h($st['title']) ?>">
     <label for="teaser_text">Anreißer (optional)</label>
     <textarea id="teaser_text" name="teaser_text" maxlength="10000"><?= h($st['teaser_text']) ?></textarea>
     <p class="muted">Klartext, höchstens 10.000 Zeichen. In der Station werden zunächst drei Zeilen angezeigt.</p>
-    <label class="required-label" for="hint">Hinweis *</label>
+    <label class="required-label" for="hint">Hinweis <span class="required-mark">*</span></label>
     <textarea id="hint" name="hint" maxlength="1000"><?= h($st['hint']) ?></textarea>
   </fieldset>
 
   <fieldset class="task-card"><legend>Standort</legend>
     <div class="row">
-      <div><label class="required-label" for="lat">Breitengrad *</label><input type="text" id="lat" name="lat" value="<?= h($st['lat']) ?>"></div>
-      <div><label class="required-label" for="lon">Längengrad *</label><input type="text" id="lon" name="lon" value="<?= h($st['lon']) ?>"></div>
+      <div><label class="required-label" for="lat">Breitengrad <span class="required-mark">*</span></label><input type="text" id="lat" name="lat" value="<?= h($st['lat']) ?>"></div>
+      <div><label class="required-label" for="lon">Längengrad <span class="required-mark">*</span></label><input type="text" id="lon" name="lon" value="<?= h($st['lon']) ?>"></div>
     </div>
     <p class="muted">Pflicht zum Veröffentlichen: Klick auf die Karte setzt die Koordinaten.</p>
     <div id="picker"></div>
   </fieldset>
 
-  <fieldset class="task-card required-options"><legend class="required-label">Frage &amp; Antworten *</legend>
+  <fieldset class="task-card required-options"><legend class="required-label">Frage &amp; Antworten <span class="required-mark">*</span></legend>
     <p class="muted">Pflicht: 2–4 Antworten ausfüllen und die richtige Antwort markieren. Leere Optionen werden ignoriert.</p>
     <?php foreach ($st['options'] as $i => $text): ?>
       <div class="opt">
@@ -124,11 +124,11 @@ $img = static fn(string $p): string => $p !== '' ? '../' . h($p) : '';
   </fieldset>
 
   <fieldset class="task-card"><legend>Lösung</legend>
-    <label class="required-label" for="solution_title">Lösungstitel *</label>
+    <label class="required-label" for="solution_title">Lösungstitel <span class="required-mark">*</span></label>
     <input type="text" id="solution_title" name="solution_title" maxlength="300" value="<?= h($st['solution_title']) ?>">
     <label for="solution_caption">Bildunterschrift Lösungsfoto (optional)</label>
     <input type="text" id="solution_caption" name="solution_caption" maxlength="300" value="<?= h($st['solution_caption']) ?>">
-    <label class="required-label" for="info">Info-Text *</label>
+    <label class="required-label" for="info">Info-Text <span class="required-mark">*</span></label>
     <textarea id="info" name="info" maxlength="8000" style="min-height:12rem"><?= h($st['info']) ?></textarea>
   </fieldset>
 
@@ -136,7 +136,7 @@ $img = static fn(string $p): string => $p !== '' ? '../' . h($p) : '';
     <p class="muted">Zusätzliche PHP-Limits: <?= h(ini_get('upload_max_filesize')) ?> pro Datei und <?= h(ini_get('post_max_size')) ?> für das gesamte Formular.</p>
     <div class="admin-media-grid">
       <div class="admin-media-item">
-        <label class="required-label" for="task_image">Aufgabenfoto * (JPEG/PNG)</label>
+        <label class="required-label" for="task_image">Aufgabenfoto <span class="required-mark">*</span> (JPEG/PNG)</label>
         <img class="thumb" id="task_image_preview" data-saved="<?= $img($st['task_image']) ?>" src="<?= $img($st['task_image']) ?>" alt="Aufgabenfoto"<?= $st['task_image'] === '' ? ' hidden' : '' ?>>
         <input type="file" id="task_image" name="task_image" accept="image/jpeg,image/png" data-preview="task_image_preview">
         <p class="muted" id="task_image_preview_note" hidden>Vorschau der ausgewählten Datei. Hochgeladen wird erst beim Speichern.</p>
@@ -160,11 +160,13 @@ $img = static fn(string $p): string => $p !== '' ? '../' . h($p) : '';
     <p class="muted">Weitere Links: speichern, dann erscheint eine zusätzliche leere Zeile.</p>
   </fieldset>
 
-  <div class="admin-sticky">
+  <div class="admin-sticky admin-sticky--station">
     <p id="required-status" role="status" aria-live="polite"></p>
-    <button class="secondary" name="save_as" value="draft" formnovalidate>Als Entwurf speichern</button>
-    <button class="next-button" id="station-save" formnovalidate>Speichern</button>
-    <a class="btn secondary" href="index.php">Abbrechen</a>
+    <div class="admin-sticky-actions">
+      <button class="secondary" name="save_as" value="draft" formnovalidate>Entwurf</button>
+      <button class="next-button" id="station-save" formnovalidate>Speichern</button>
+      <a class="btn secondary" href="index.php">Abbrechen</a>
+    </div>
   </div>
 </form>
 

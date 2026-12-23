@@ -585,7 +585,7 @@ button.small,
 }
 
 /* Formulare */
-.required-label {
+.required-mark {
   color: var(--danger);
 }
 .required-label + input[type='text'],
@@ -732,15 +732,33 @@ img.thumb {
 .admin-sticky {
   position: sticky;
   bottom: 0;
+  z-index: 1000;
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 10px;
-  padding: 12px 0;
-  background: linear-gradient(180deg, transparent, var(--bg) 40%);
+  overflow-x: auto;
+  padding: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px 12px 0 0;
+}
+.admin-sticky--station {
+  flex-direction: column;
+  align-items: stretch;
+}
+.admin-sticky-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  overflow-x: auto;
+}
+.admin-sticky button,
+.admin-sticky .btn {
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 .admin-sticky p {
-  flex: 1 1 100%;
   margin: 0;
 }
 

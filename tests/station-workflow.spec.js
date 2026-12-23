@@ -14,21 +14,33 @@ test.beforeAll(() => {
 
 test('Entwurf, Veröffentlichung, Archivierung und endgültiges Löschen', async ({ page }) => {
   const title = `Entwurf ${Date.now()}`;
+  await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('admin/login.php');
   await page.locator('#username').fill('workflow-test');
   await page.locator('#password').fill('Workflow-Test-2026!');
   await page.getByRole('button', { name: 'Anmelden' }).click();
   await page.getByRole('link', { name: '+ Neue Station' }).click();
 
+  const marks = page.locator('.required-label .required-mark');
+  await expect(marks).toHaveCount(8);
+  expect(await marks.evaluateAll((elements) => elements.every((mark) =>
+    getComputedStyle(mark).color !== getComputedStyle(mark.parentElement).color,
+  ))).toBe(true);
+  await expect(page.locator('.admin-sticky')).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+  const buttonBoxes = await page.locator('.admin-sticky-actions > *').evaluateAll((elements) =>
+    elements.map((element) => ({ top: element.getBoundingClientRect().top, fits: element.scrollWidth <= element.clientWidth })),
+  );
+  expect(buttonBoxes.every((box) => box.top === buttonBoxes[0].top && box.fits)).toBe(true);
+
   await expect(page.locator('#lat')).toHaveValue('');
   await expect(page.locator('#lon')).toHaveValue('');
   await expect(page.locator('#station-save')).toBeDisabled();
   await expect(page.locator('#required-status')).toContainText('Standort');
   await page.locator('#title').fill(title);
-  await expect(page.getByRole('button', { name: 'Als Entwurf speichern' })).toBeEnabled();
+  await expect(page.getByRole('button', { name: 'Entwurf' })).toBeEnabled();
   await page.locator('[name="options[2]"]').fill('Spätere Antwort');
   await page.locator('[name="link_title[]"]').first().fill('Unvollständiger Link');
-  await page.getByRole('button', { name: 'Als Entwurf speichern' }).click();
+  await page.getByRole('button', { name: 'Entwurf' }).click();
 
   const row = page.locator('.station-item').filter({ hasText: title });
   await expect(row).toContainText('in Bearbeitung');
@@ -182,7 +194,7 @@ test('Entwürfe und serverseitige Pflichtprüfung funktionieren ohne JavaScript'
     await page.locator('#station-save').click();
     await expect(page.getByRole('alert').first()).toBeVisible();
     await expect(page.locator('#title')).toHaveValue(title);
-    await page.getByRole('button', { name: 'Als Entwurf speichern' }).click();
+    await page.getByRole('button', { name: 'Entwurf' }).click();
     const row = page.locator('.station-item').filter({ hasText: title });
     await expect(row).toContainText('in Bearbeitung');
     await row.getByRole('button', { name: 'Archivieren' }).click();
