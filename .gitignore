@@ -5,6 +5,7 @@ secret.md
 .DS_Store
 Thumbs.db
 uploads.zip
+*.mp4
 
 # Playwright
 node_modules/
