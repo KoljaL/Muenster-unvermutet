@@ -193,9 +193,6 @@ const isSolved = (id) => Store.get(id).solved;
 const countSolved = () => stations.filter((s) => isSolved(s.id)).length;
 
 const U = { selectedId: null, loading: true, active: new Set(), tab: 'map', snap: 'hidden', lastTrigger: null, optionsKey: '', orientKey: '', teaserExpanded: false };
-const STATION_VIDEO_MARKUP = '<video controls preload="none" src="OG-Images/StephanArchitekt.mp4"></video>';
-let renderedInfoStationId = null;
-let renderedInfoText = null;
 
 /* ==========================================================
    4. Hilfsfunktionen
@@ -435,7 +432,6 @@ function instant(fn) {
 }
 function openStation(id, opts = {}) {
   if (!stationsById.has(id)) return;
-  if (U.selectedId && U.selectedId !== id) clearStationInfo();
   const source = opts.source || 'user';
   if (source === 'user') { updateStationUrl(id, 'push'); markIntroSeen(); }
   if (source !== 'history') Stats.track('opened', id);
@@ -462,7 +458,6 @@ function closeStation(opts = {}) {
   const prev = U.selectedId;
   if (!prev) return;
   if ($('#imageViewer').classList.contains('on')) closeImageViewer(false);
-  clearStationInfo();
   if (opts.updateUrl !== false) updateStationUrl(null, 'push');
   U.selectedId = null;
   $('#station').classList.remove('on');
@@ -626,42 +621,9 @@ function renderUnsolved(st, p, gated, solved) {
   $('#errMsg').hidden = !wrongSel;
 }
 function renderSolved(st, solved) {
-  const info = $('#sInfo');
-  if (!solved) {
-    clearStationInfo();
-    $('#sSources').replaceChildren();
-    return;
-  }
-  if (renderedInfoStationId !== st.id || renderedInfoText !== st.info) {
-    const parts = st.info.split(STATION_VIDEO_MARKUP);
-    info.replaceChildren();
-    parts.forEach((part, index) => {
-      if (part) info.append(document.createTextNode(part));
-      if (index < parts.length - 1) {
-        const video = document.createElement('video');
-        video.src = 'OG-Images/StephanArchitekt.mp4';
-        video.preload = 'none';
-        video.autoplay = true;
-        video.muted = true;
-        video.playsInline = true;
-        video.controls = true;
-        info.append(video);
-      }
-    });
-    renderedInfoStationId = st.id;
-    renderedInfoText = st.info;
-  }
+  if (!solved) return;
+  $('#sInfo').textContent = st.info;
   $('#sSources').innerHTML = st.links.map((l) => externalLink(l.url, esc(l.title) + ' ↗')).join('');
-}
-function pauseStationInfoVideo() {
-  const video = $('#sInfo').querySelector('video');
-  if (video && !video.paused) video.pause();
-}
-function clearStationInfo() {
-  pauseStationInfoVideo();
-  $('#sInfo').replaceChildren();
-  renderedInfoStationId = null;
-  renderedInfoText = null;
 }
 function renderActionBar(st, p, has, gated, solved) {
   const bar = $('#action');
@@ -878,7 +840,6 @@ function toggleHint() {
 }
 function goToNext(nextId) {
   const st = $('#station');
-  pauseStationInfoVideo();
   const dur = reducedMotion() ? 0 : 220;
   st.classList.add('switching');
   const switchStation = () => {

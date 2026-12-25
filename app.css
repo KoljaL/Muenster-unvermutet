@@ -222,7 +222,6 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 /* gelöst */
 .caption{font-size:13px;color:var(--muted);margin:8px 20px 12px;overflow-wrap:anywhere}
 .info{margin-bottom:12px}
-.info video{display:block;width:100%;max-width:100%;height:auto;margin:12px 0}
 .sources{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted)}
 .verdict{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:var(--radius);background:color-mix(in srgb,var(--ok) 16%,var(--solid));margin:4px 0 8px;font-weight:700}
 .check{width:38px;height:38px;border-radius:50%;background:var(--ok);display:grid;place-items:center;color:#fff;font-size:20px;flex:none}
