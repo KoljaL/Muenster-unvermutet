@@ -28,6 +28,14 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 [hidden]{display:none!important}
 
+.public-text-image{
+  display:block;
+  width:100%;
+  height:auto;
+  border-radius:12px;
+  background:var(--solid);
+}
+
 /* ===== App shell ===== */
 .app{position:fixed;top:0;left:0;right:0;margin:0 auto;width:100%;height:var(--app-h,100dvh);max-width:430px;overflow:hidden;background:var(--bg);transition:background .4s}
 @media(min-width:600px){.app{position:relative;left:auto;right:auto;height:min(900px,96dvh);border-radius:44px;box-shadow:0 30px 80px #000a,0 0 0 10px #111}}

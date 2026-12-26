@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 require __DIR__ . '/bootstrap.php';
 require_once __DIR__ . '/../includes/settings.php';
+require_once __DIR__ . '/../includes/public_text_images.php';
 require_method('GET');
 
 $hasPreview = array_key_exists('preview', $_GET);
@@ -22,6 +23,7 @@ foreach ($resolved as $key => $enabled) {
 header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
 $location = location_settings();
+$publicTexts = public_text_settings();
 echo json_encode([
     'ok' => true,
     'data' => [
@@ -31,6 +33,10 @@ echo json_encode([
             'radius' => $location['location_radius_m'],
             'maxAccuracy' => $location['location_max_accuracy_m'],
         ],
-        'publicText' => public_text_settings(),
+        'publicText' => [
+            'credits' => public_text_image_urls('credits', $publicTexts['credits']),
+            'imprint' => public_text_image_urls('imprint', $publicTexts['imprint']),
+            'routeHint' => $publicTexts['routeHint'],
+        ],
     ],
 ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);

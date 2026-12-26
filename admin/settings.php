@@ -62,7 +62,7 @@ admin_header('Einstellungen', $admin, '<link rel="stylesheet" href="https://unpk
   </fieldset>
   <fieldset class="setting-group">
     <legend>Credits und Impressum</legend>
-    <p>Diese Texte erscheinen in der Ansicht „Mehr“ oberhalb des OpenStreetMap-Hinweises. HTML für Überschriften, Absätze, Listen und Links wird ausgeführt. Links können mit <code>target="_blank" rel="noopener noreferrer"</code> in einem neuen Tab geöffnet werden. Bearbeite die Inhalte nur als vertrauenswürdiger Administrator.</p>
+    <p>Diese Texte werden beim Speichern als lokale Bildvarianten für den hellen und dunklen Look erzeugt. Die bearbeitbaren Originaltexte bleiben in der Datenbank erhalten. Unterstützt werden Überschriften, Absätze, Listen und Links.</p>
     <label for="public-credits">Credits / Mitwirkende</label>
     <textarea id="public-credits" name="public_text[credits]" maxlength="<?= PUBLIC_TEXT_LIMIT ?>" rows="5"><?= h($publicTexts['credits']) ?></textarea>
     <label for="public-imprint">Impressum</label>

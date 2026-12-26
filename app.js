@@ -114,6 +114,7 @@ const UI_DEFAULTS = Object.freeze({ suggest: true, legend: true, station_list: t
 let ui = UI_DEFAULTS;
 let locationConfig = { radius: 50, maxAccuracy: 50 };
 let routeHintText = '';
+let publicTextImages = null;
 const isEnabled = (key) => ui[key] === true;
 function resolveUi(settings) {
   const resolved = {};
@@ -132,12 +133,19 @@ function routeLinkHtml(st) {
 function routeHintHtml() { return routeHintText ? '<p class="route-hint">' + esc(routeHintText) + '</p>' : ''; }
 function renderPublicText(settings) {
   routeHintText = typeof settings?.routeHint === 'string' ? settings.routeHint.trim() : '';
-  const credits = typeof settings?.credits === 'string' ? settings.credits : '';
-  const imprint = typeof settings?.imprint === 'string' ? settings.imprint : '';
-  $('#publicCreditsText').innerHTML = credits;
-  $('#publicCredits').hidden = credits.trim() === '';
-  $('#publicImprintText').innerHTML = imprint;
-  $('#publicImprint').hidden = imprint.trim() === '';
+  publicTextImages = settings && typeof settings === 'object' ? settings : null;
+  renderPublicTextImages();
+}
+function renderPublicTextImages() {
+  const look = document.documentElement.dataset.look === 'night' ? 'night' : 'clean';
+  const credits = publicTextImages && publicTextImages.credits;
+  const imprint = publicTextImages && publicTextImages.imprint;
+  const creditsUrl = credits && typeof credits[look] === 'string' ? credits[look] : '';
+  const imprintUrl = imprint && typeof imprint[look] === 'string' ? imprint[look] : '';
+  $('#publicCreditsImage').src = creditsUrl;
+  $('#publicCredits').hidden = creditsUrl === '';
+  $('#publicImprintImage').src = imprintUrl;
+  $('#publicImprint').hidden = imprintUrl === '';
 }
 function applyUiSettings() {
   $$('[data-ui-option]').forEach((el) => { if (!isEnabled(el.dataset.uiOption)) el.remove(); });
@@ -1100,6 +1108,7 @@ function setLook(look, persist = true) {
   look = look === 'night' ? 'night' : 'clean';
   document.documentElement.dataset.look = look;
   syncThemeColor(look);
+  renderPublicTextImages();
   $$('#lookSeg button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.look === look)));
   if (persist) { try { localStorage.setItem(LOOK_KEY, look); } catch (e) { /* nur Sitzung */ } }
 }

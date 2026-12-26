@@ -26,6 +26,101 @@ test.describe('Admin (lokale Testdatenbank)', () => {
     execFileSync('php', ['-r', seedAdmin, databasePath], { cwd: projectRoot, stdio: 'pipe' });
   });
 
+  test('Bildtexte entfernen nicht darstellbare Emojis am Ende', async ({}, testInfo) => {
+    test.skip(testInfo.project.name !== 'Admin', 'Renderer-Test läuft einmal');
+    const script = `
+      require 'includes/public_text_images.php';
+      [$font, $bold] = public_text_image_fonts();
+      $first = tempnam(sys_get_temp_dir(), 'public-text-test-');
+      $second = tempnam(sys_get_temp_dir(), 'public-text-test-');
+      try {
+        render_public_text_image($first, public_text_html_to_blocks('<p>Danke! 😊 ❤️</p>'), 'clean', $font, $bold);
+        render_public_text_image($second, public_text_html_to_blocks('<p>Danke!</p>'), 'clean', $font, $bold);
+        echo json_encode([
+          'sameImage' => hash_file('sha256', $first) === hash_file('sha256', $second),
+          'normalText' => public_text_remove_trailing_emoji('Münster © x'),
+          'middleEmoji' => public_text_remove_trailing_emoji('😊 Danke'),
+        ], JSON_UNESCAPED_UNICODE);
+      } finally {
+        unlink($first);
+        unlink($second);
+      }
+    `;
+    const result = JSON.parse(execFileSync('php', ['-r', script], { cwd: projectRoot, encoding: 'utf8' }));
+    expect(result).toEqual({ sameImage: true, normalText: 'Münster © x', middleEmoji: '😊 Danke' });
+  });
+
+  test('Bildtexte erhalten Zeilenumbrüche und Leerzeilen', async ({}, testInfo) => {
+    test.skip(testInfo.project.name !== 'Admin', 'Renderer-Test läuft einmal');
+    const script = `
+      require 'includes/public_text_images.php';
+      [$font, $bold] = public_text_image_fonts();
+      $files = [tempnam(sys_get_temp_dir(), 'public-text-test-'), tempnam(sys_get_temp_dir(), 'public-text-test-'),
+        tempnam(sys_get_temp_dir(), 'public-text-test-')];
+      try {
+        $plain = public_text_html_to_blocks("Alpha\\r\\nBeta");
+        $html = public_text_html_to_blocks('<p>Alpha<br>Beta</p>');
+        $blank = public_text_html_to_blocks("Alpha\\n\\nBeta");
+        $fallback = public_text_html_to_blocks_without_dom('<p>Alpha<br>Beta</p>');
+        foreach ([$plain, $html, $blank] as $i => $blocks) {
+          render_public_text_image($files[$i], $blocks, 'clean', $font, $bold);
+        }
+        echo json_encode([
+          'plain' => $plain, 'html' => $html, 'blank' => $blank, 'fallback' => $fallback,
+          'heading' => public_text_html_to_blocks('<h2>Alpha<br>Beta</h2>'),
+          'sameImage' => hash_file('sha256', $files[0]) === hash_file('sha256', $files[1]),
+          'blankDiffers' => hash_file('sha256', $files[0]) !== hash_file('sha256', $files[2]),
+        ], JSON_UNESCAPED_UNICODE);
+      } finally {
+        foreach ($files as $file) unlink($file);
+      }
+    `;
+    const result = JSON.parse(execFileSync('php', ['-r', script], { cwd: projectRoot, encoding: 'utf8' }));
+    const text = (value, type = 'paragraph') => ({ type, text: value, url: null });
+    const lineBreak = { type: 'break', text: '', url: null };
+    expect(result.plain).toEqual([text('Alpha'), lineBreak, text('Beta')]);
+    expect(result.html).toEqual(result.plain);
+    expect(result.fallback).toEqual(result.plain);
+    expect(result.blank).toEqual([text('Alpha'), lineBreak, lineBreak, text('Beta')]);
+    expect(result.heading).toEqual([text('Alpha', 'heading'), lineBreak, text('Beta', 'heading')]);
+    expect(result.sameImage).toBe(true);
+    expect(result.blankDiffers).toBe(true);
+  });
+
+  test('Bild-URLs wechseln erst nach Erzeugung zur neuen Renderer-Version', async ({}, testInfo) => {
+    test.skip(testInfo.project.name !== 'Admin', 'Renderer-Test läuft einmal');
+    const script = `
+      require 'includes/public_text_images.php';
+      $directory = rtrim(config('upload_dir'), '/') . '/public-text/';
+      if (!is_dir($directory) && !mkdir($directory, 0775, true) && !is_dir($directory)) {
+        throw new RuntimeException('Bildverzeichnis konnte nicht erstellt werden.');
+      }
+      $text = bin2hex(random_bytes(16));
+      $old = $directory . public_text_image_filename('credits', $text, 'clean', '3');
+      $older = $directory . public_text_image_filename('credits', $text, 'clean', '2');
+      $current = $directory . public_text_image_filename('credits', $text, 'clean');
+      try {
+        file_put_contents($older, 'older');
+        $first = public_text_image_urls('credits', $text)['clean'];
+        file_put_contents($old, 'old');
+        $before = public_text_image_urls('credits', $text)['clean'];
+        file_put_contents($current, 'new');
+        $after = public_text_image_urls('credits', $text)['clean'];
+        echo json_encode(['first' => basename($first), 'before' => basename($before), 'after' => basename($after),
+          'older' => basename($older), 'old' => basename($old), 'current' => basename($current)]);
+      } finally {
+        if (is_file($older)) unlink($older);
+        if (is_file($old)) unlink($old);
+        if (is_file($current)) unlink($current);
+      }
+    `;
+    const result = JSON.parse(execFileSync('php', ['-r', script], { cwd: projectRoot, encoding: 'utf8' }));
+    expect(result.first).toBe(result.older);
+    expect(result.before).toBe(result.old);
+    expect(result.after).toBe(result.current);
+    expect(result.before).not.toBe(result.after);
+  });
+
   test('Login, Stationen bearbeiten und archivieren, Vorschläge annehmen und ablehnen', async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== 'Admin', 'Admin-Workflow läuft einmal gegen die gemeinsame Testdatenbank');
     const suffix = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
@@ -142,7 +237,13 @@ test.describe('Admin (lokale Testdatenbank)', () => {
     const settingsResponse = await page.request.get('api/settings.php');
     expect(settingsResponse.ok()).toBeTruthy();
     const savedSettings = await settingsResponse.json();
-    expect(savedSettings.data.publicText).toEqual({ credits: creditsText, imprint: imprintText, routeHint: routeHintText });
+    expect(savedSettings.data.publicText.routeHint).toBe(routeHintText);
+    expect(savedSettings.data.publicText.credits.clean).toMatch(/^uploads\/public-text\/credits-clean-.+\.png$/);
+    expect(savedSettings.data.publicText.credits.night).toMatch(/^uploads\/public-text\/credits-night-.+\.png$/);
+    expect(savedSettings.data.publicText.imprint.clean).toMatch(/^uploads\/public-text\/imprint-clean-.+\.png$/);
+    expect(savedSettings.data.publicText.imprint.night).toMatch(/^uploads\/public-text\/imprint-night-.+\.png$/);
+    expect(JSON.stringify(savedSettings.data.publicText)).not.toContain(creditsText);
+    expect(JSON.stringify(savedSettings.data.publicText)).not.toContain(imprintText);
 
     for (const [state, expectedWithoutPreview, expectedWithPreview] of [
       ['test', false, true],
@@ -203,12 +304,13 @@ test.describe('Admin (lokale Testdatenbank)', () => {
     await page.goto('index.html');
     await page.locator('.tab[data-t="more"]').tap();
     await expect(page.locator('#publicCredits')).toBeVisible();
-    await expect(page.locator('#publicCreditsText strong')).toHaveText('Mitwirkende');
-    await expect(page.locator('#publicCreditsText a')).toHaveAttribute('href', 'https://credits.example.invalid');
-    await expect(page.locator('#publicCreditsText a')).toHaveAttribute('target', '_blank');
-    await expect(page.locator('#publicImprintText strong')).toHaveText('Beispielverein Münster e. V.');
-    await expect(page.locator('#publicImprintText a')).toHaveAttribute('href', 'https://impressum.example.invalid');
-    await expect(page.locator('#publicImprintText a')).toHaveAttribute('target', '_blank');
+    await expect(page.locator('#publicCreditsImage')).toHaveAttribute('alt', 'Credits / Mitwirkende');
+    await expect(page.locator('#publicCreditsImage')).toHaveAttribute('src', /credits-(clean|night)-.+\.png$/);
+    await expect(page.locator('#publicImprintImage')).toHaveAttribute('alt', 'Impressum');
+    await expect(page.locator('#publicImprintImage')).toHaveAttribute('src', /imprint-(clean|night)-.+\.png$/);
+    await page.locator('#lookSeg button[data-look="night"]').tap();
+    await expect(page.locator('#publicCreditsImage')).toHaveAttribute('src', /credits-night-.+\.png$/);
+    await expect(page.locator('#publicImprintImage')).toHaveAttribute('src', /imprint-night-.+\.png$/);
     const sectionOrder = await page.locator('#p-more').evaluate((panel) => {
       const ids = ['publicCredits', 'publicImprint'].map((id) => Array.from(panel.children).indexOf(document.getElementById(id)));
       const attribution = Array.from(panel.children).findIndex((child) => child.textContent.includes('Kartendaten'));
